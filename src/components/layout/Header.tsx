@@ -1,10 +1,11 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import logoMark from "@/assets/zinger-mark.jpeg";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -39,12 +40,16 @@ export default function Header() {
       )}
     >
       <div className="container-zs flex h-20 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2.5 group shrink-0">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-cta text-white shadow-cta">
-            <Zap className="h-4.5 w-4.5" strokeWidth={2.5} />
-          </span>
-          <span className="text-lg font-bold tracking-tight text-primary">
-            Zinger<span className="text-secondary">Systems</span>
+        <Link to="/" className="flex items-center gap-2.5 group shrink-0" aria-label="Zinger Systems — Home">
+          <img
+            src={logoMark}
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-lg object-cover"
+          />
+          <span className="text-lg font-bold tracking-tight text-primary hidden sm:inline">
+            Zinger<span className="text-secondary"> Systems</span>
           </span>
         </Link>
 
