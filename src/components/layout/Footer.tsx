@@ -43,15 +43,13 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link to="/" className="inline-flex items-center" aria-label="Zinger Systems — Home">
-              <span className="inline-block rounded-xl bg-white p-2">
-                <img
-                  src={logoFull}
-                  alt="Zinger Systems"
-                  width={180}
-                  height={64}
-                  className="h-14 w-auto object-contain"
-                />
-              </span>
+              <img
+                src={logoFull}
+                alt="Zinger Systems"
+                width={96}
+                height={96}
+                className="h-20 w-20 rounded-full object-cover ring-2 ring-white/10"
+              />
             </Link>
             <p className="mt-5 text-sm leading-relaxed max-w-sm text-white/65">
               {t("footer.tagline")}

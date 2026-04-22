@@ -44,9 +44,9 @@ export default function Header() {
           <img
             src={logoFull}
             alt="Zinger Systems"
-            width={180}
+            width={56}
             height={56}
-            className="h-12 md:h-14 w-auto object-contain"
+            className="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover"
           />
         </Link>
 
