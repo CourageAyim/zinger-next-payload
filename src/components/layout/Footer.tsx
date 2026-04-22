@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Linkedin, Twitter, Github, Mail } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import logoMark from "@/assets/zinger-mark.jpeg";
+import logoFull from "@/assets/zinger-logo-full.jpeg";
 
 export default function Footer() {
   const { t } = useLang();
@@ -42,12 +42,15 @@ export default function Footer() {
       <div className="container-zs py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link to="/" className="flex items-center gap-2.5" aria-label="Zinger Systems — Home">
-              <span className="grid h-10 w-10 place-items-center rounded-lg bg-white p-1">
-                <img src={logoMark} alt="" width={40} height={40} className="h-full w-full object-contain" />
-              </span>
-              <span className="text-lg font-bold text-white">
-                Zinger<span className="text-cyan"> Systems</span>
+            <Link to="/" className="inline-flex items-center" aria-label="Zinger Systems — Home">
+              <span className="inline-block rounded-xl bg-white p-2">
+                <img
+                  src={logoFull}
+                  alt="Zinger Systems"
+                  width={180}
+                  height={64}
+                  className="h-14 w-auto object-contain"
+                />
               </span>
             </Link>
             <p className="mt-5 text-sm leading-relaxed max-w-sm text-white/65">
