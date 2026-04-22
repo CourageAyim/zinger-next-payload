@@ -42,14 +42,17 @@ export default function Footer() {
       <div className="container-zs py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link to="/" className="inline-flex items-center" aria-label="Zinger Systems — Home">
+            <Link to="/" className="inline-flex items-center gap-3" aria-label="Zinger Systems — Home">
               <img
-                src={logoFull}
+                src={logoMark}
                 alt="Zinger Systems"
-                width={96}
-                height={96}
-                className="h-20 w-20 rounded-full object-cover ring-2 ring-white/10"
+                width={64}
+                height={64}
+                className="h-14 w-14 rounded-full object-cover ring-2 ring-white/15"
               />
+              <span className="text-xl font-bold tracking-tight text-white leading-none">
+                Zinger Systems
+              </span>
             </Link>
             <p className="mt-5 text-sm leading-relaxed max-w-sm text-white/65">
               {t("footer.tagline")}
