@@ -3,21 +3,24 @@ import { useEffect, useState } from "react";
 import { Menu, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
-  { to: "/industries", label: "Industries" },
-  { to: "/portfolio", label: "Portfolio" },
-  { to: "/blog", label: "Insights" },
-  { to: "/contact", label: "Contact" },
-];
+import { useLang } from "@/i18n/LanguageProvider";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { t } = useLang();
+
+  const NAV = [
+    { to: "/", label: t("nav.home") },
+    { to: "/about", label: t("nav.about") },
+    { to: "/services", label: t("nav.services") },
+    { to: "/industries", label: t("nav.industries") },
+    { to: "/portfolio", label: t("nav.portfolio") },
+    { to: "/blog", label: t("nav.blog") },
+    { to: "/contact", label: t("nav.contact") },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -32,20 +35,20 @@ export default function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "bg-background/85 backdrop-blur-lg border-b border-border/60 shadow-sm" : "bg-transparent"
+        scrolled ? "bg-background/85 backdrop-blur-lg border-b border-border/60 shadow-sm" : "bg-transparent",
       )}
     >
-      <div className="container-zs flex h-20 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 group">
+      <div className="container-zs flex h-20 items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-2.5 group shrink-0">
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-cta text-white shadow-cta">
             <Zap className="h-4.5 w-4.5" strokeWidth={2.5} />
           </span>
-          <span className="text-lg font-bold tracking-tight text-navy">
-            Zinger<span className="text-primary">Systems</span>
+          <span className="text-lg font-bold tracking-tight text-primary">
+            Zinger<span className="text-secondary">Systems</span>
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-1">
           {NAV.map((item) => (
             <NavLink
               key={item.to}
@@ -54,7 +57,7 @@ export default function Header() {
               className={({ isActive }) =>
                 cn(
                   "px-3.5 py-2 text-sm font-medium rounded-full transition-colors",
-                  isActive ? "text-primary bg-primary/8" : "text-foreground/70 hover:text-foreground"
+                  isActive ? "text-primary bg-primary/8" : "text-foreground/70 hover:text-foreground",
                 )
               }
             >
@@ -63,23 +66,27 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-3">
+          <LanguageSwitcher />
           <Button asChild size="sm">
-            <Link to="/contact">Get a Quote</Link>
+            <Link to="/contact">{t("nav.cta")}</Link>
           </Button>
         </div>
 
-        <button
-          className="lg:hidden p-2 rounded-lg text-foreground"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="xl:hidden flex items-center gap-2">
+          <LanguageSwitcher />
+          <button
+            className="p-2 rounded-lg text-foreground"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <div className="lg:hidden bg-background border-t border-border">
+        <div className="xl:hidden bg-background border-t border-border">
           <div className="container-zs py-6 flex flex-col gap-1">
             {NAV.map((item) => (
               <NavLink
@@ -89,7 +96,7 @@ export default function Header() {
                 className={({ isActive }) =>
                   cn(
                     "px-4 py-3 rounded-lg text-base font-medium",
-                    isActive ? "text-primary bg-primary/10" : "text-foreground/80 hover:bg-muted"
+                    isActive ? "text-primary bg-primary/10" : "text-foreground/80 hover:bg-muted",
                   )
                 }
               >
@@ -97,7 +104,7 @@ export default function Header() {
               </NavLink>
             ))}
             <Button asChild className="mt-3">
-              <Link to="/contact">Get a Quote</Link>
+              <Link to="/contact">{t("nav.cta")}</Link>
             </Button>
           </div>
         </div>

@@ -1,32 +1,34 @@
 import { cn } from "@/lib/utils";
+import { useLang } from "@/i18n/LanguageProvider";
 
 interface Props {
-  eyebrow?: string;
-  title: string;
-  description?: string;
+  eyebrowKey?: string;
+  titleKey: string;
+  descriptionKey?: string;
   align?: "left" | "center";
   className?: string;
 }
 
 export default function SectionHeading({
-  eyebrow,
-  title,
-  description,
+  eyebrowKey,
+  titleKey,
+  descriptionKey,
   align = "center",
   className,
 }: Props) {
+  const { t } = useLang();
   return (
     <div
       className={cn(
         "max-w-3xl",
         align === "center" && "mx-auto text-center",
-        className
+        className,
       )}
     >
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2 className="mt-3 text-navy">{title}</h2>
-      {description && (
-        <p className="mt-5 text-lg text-muted-foreground leading-relaxed">{description}</p>
+      {eyebrowKey && <span className="eyebrow">{t(eyebrowKey)}</span>}
+      <h2 className="mt-3 text-primary">{t(titleKey)}</h2>
+      {descriptionKey && (
+        <p className="mt-5 text-lg text-muted-foreground leading-relaxed">{t(descriptionKey)}</p>
       )}
     </div>
   );
