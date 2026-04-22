@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import logoFull from "@/assets/zinger-logo-full.jpeg";
+import logoFull from "@/assets/zinger-logo-full.png";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -44,9 +44,9 @@ export default function Header() {
           <img
             src={logoFull}
             alt="Zinger Systems"
-            width={180}
+            width={56}
             height={56}
-            className="h-12 md:h-14 w-auto object-contain"
+            className="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover"
           />
         </Link>
 
