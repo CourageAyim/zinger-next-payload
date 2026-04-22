@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import logoFull from "@/assets/zinger-logo-full.png";
+import logoMark from "@/assets/zinger-mark-dark.jpeg";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -40,14 +40,17 @@ export default function Header() {
       )}
     >
       <div className="container-zs flex h-20 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center shrink-0" aria-label="Zinger Systems — Home">
+        <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="Zinger Systems — Home">
           <img
-            src={logoFull}
+            src={logoMark}
             alt="Zinger Systems"
-            width={56}
-            height={56}
-            className="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover"
+            width={48}
+            height={48}
+            className="h-11 w-11 md:h-12 md:w-12 rounded-full object-cover"
           />
+          <span className="text-lg md:text-xl font-bold tracking-tight text-primary leading-none">
+            Zinger Systems
+          </span>
         </Link>
 
         <nav className="hidden xl:flex items-center gap-1">
