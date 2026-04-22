@@ -2,95 +2,80 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* ============================================
+   ZINGER SYSTEMS — DESIGN SYSTEM
+   Navy / Electric Blue / Cyan
+   All colors in HSL.
+   ============================================ */
 
 @layer base {
   :root {
+    /* Brand */
+    --navy: 215 75% 10%;          /* #0A1628 */
+    --navy-deep: 215 80% 7%;
+    --navy-soft: 215 50% 18%;
+    --electric: 220 80% 48%;      /* #1A56DB */
+    --electric-hover: 220 80% 42%;
+    --cyan: 191 95% 43%;          /* #06AED4 */
+    --cyan-soft: 191 95% 92%;
+
+    /* Surfaces */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --surface: 210 40% 98%;
+    --surface-2: 215 30% 96%;
+    --foreground: 215 75% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 215 75% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 215 75% 10%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 220 80% 48%;       /* electric blue */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 215 75% 10%;     /* navy */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 215 25% 95%;
+    --muted-foreground: 215 18% 42%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 191 95% 43%;        /* cyan */
+    --accent-foreground: 215 75% 10%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 215 20% 90%;
+    --input: 215 20% 90%;
+    --ring: 220 80% 48%;
 
-    --radius: 0.5rem;
+    --radius: 0.875rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(215 80% 7%) 0%, hsl(215 75% 14%) 55%, hsl(220 70% 22%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(220 80% 48%) 0%, hsl(191 95% 43%) 100%);
+    --gradient-text: linear-gradient(90deg, hsl(220 90% 70%), hsl(191 95% 60%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(215 30% 98%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 1px 2px hsl(215 30% 10% / 0.04), 0 8px 24px -8px hsl(215 30% 10% / 0.08);
+    --shadow-card-hover: 0 4px 8px hsl(215 30% 10% / 0.06), 0 24px 48px -12px hsl(220 80% 30% / 0.18);
+    --shadow-cta: 0 12px 32px -8px hsl(220 80% 48% / 0.45);
+    --shadow-glow: 0 0 80px hsl(191 95% 43% / 0.25);
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-base: 250ms var(--ease-out);
 
     --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
+    --sidebar-foreground: 215 18% 30%;
+    --sidebar-primary: 215 75% 10%;
     --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 215 25% 95%;
+    --sidebar-accent-foreground: 215 75% 10%;
+    --sidebar-border: 215 20% 90%;
+    --sidebar-ring: 220 80% 48%;
   }
 }
 
@@ -98,8 +83,58 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+    letter-spacing: -0.02em;
+  }
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; line-height: 1.05; }
+  h2 { @apply text-3xl md:text-4xl lg:text-5xl; line-height: 1.1; }
+  h3 { @apply text-2xl md:text-3xl; line-height: 1.2; }
+  ::selection { background: hsl(var(--electric) / 0.2); }
+}
+
+@layer components {
+  .container-zs {
+    @apply mx-auto w-full max-w-7xl px-6 md:px-10;
+  }
+  .section-pad {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .card-zs {
+    @apply rounded-2xl border border-border/60 bg-card p-7 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+  .card-zs:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+    border-color: hsl(var(--primary) / 0.3);
+  }
+  .icon-tile {
+    @apply inline-flex h-12 w-12 items-center justify-center rounded-xl;
+    background: linear-gradient(135deg, hsl(var(--electric) / 0.12), hsl(var(--cyan) / 0.12));
+    color: hsl(var(--electric));
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--electric) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--electric) / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 }
