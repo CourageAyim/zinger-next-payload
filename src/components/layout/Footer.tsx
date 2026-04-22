@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Linkedin, Twitter, Github, Mail } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import logoFull from "@/assets/zinger-logo-full.png";
+import logoMark from "@/assets/zinger-mark-dark.jpeg";
 
 export default function Footer() {
   const { t } = useLang();
