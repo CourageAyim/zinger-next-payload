@@ -3,23 +3,25 @@ import { Mail, Phone, MapPin, Clock, Send, Linkedin, Twitter, Github } from "luc
 import PageHero from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-
-const INFO = [
-  { icon: Mail, label: "Email", value: "hello@zingersystems.com" },
-  { icon: Phone, label: "Phone", value: "+1 (555) 010-2024" },
-  { icon: MapPin, label: "Location", value: "Remote-first · Worldwide" },
-  { icon: Clock, label: "Response time", value: "Within 1 business day" },
-];
+import { useLang } from "@/i18n/LanguageProvider";
 
 export default function Contact() {
   const [sending, setSending] = useState(false);
+  const { t } = useLang();
+
+  const INFO = [
+    { icon: Mail, label: t("contact.info.email"), value: "hello@zingersystems.com" },
+    { icon: Phone, label: t("contact.info.phone"), value: "+1 (555) 010-2024" },
+    { icon: MapPin, label: t("contact.info.location"), value: t("contact.info.locationVal") },
+    { icon: Clock, label: t("contact.info.response"), value: t("contact.info.responseVal") },
+  ];
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSending(true);
     setTimeout(() => {
       setSending(false);
-      toast.success("Message sent! We'll be in touch within one business day.");
+      toast.success(t("contact.form.success"));
       (e.target as HTMLFormElement).reset();
     }, 800);
   };
@@ -27,9 +29,9 @@ export default function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title="Let's build something great together."
-        description="Tell us about your project. We'll come back with a clear plan, timeline, and budget — usually within two business days."
+        eyebrowKey="contact.hero.eyebrow"
+        titleKey="contact.hero.title"
+        descriptionKey="contact.hero.desc"
       />
 
       <section className="section-pad">
@@ -38,31 +40,31 @@ export default function Contact() {
             {/* Form */}
             <div className="lg:col-span-7">
               <div className="card-zs p-8 md:p-10">
-                <h2 className="text-2xl text-navy">Send us a message</h2>
-                <p className="mt-2 text-muted-foreground">Fill in the form and we'll be in touch shortly.</p>
+                <h2 className="text-2xl text-primary">{t("contact.form.title")}</h2>
+                <p className="mt-2 text-muted-foreground">{t("contact.form.desc")}</p>
 
                 <form onSubmit={onSubmit} className="mt-8 grid gap-5">
                   <div className="grid sm:grid-cols-2 gap-5">
-                    <Field label="Full name" name="name" required />
-                    <Field label="Email" name="email" type="email" required />
+                    <Field label={t("contact.form.name")} name="name" required />
+                    <Field label={t("contact.form.email")} name="email" type="email" required />
                   </div>
                   <div className="grid sm:grid-cols-2 gap-5">
-                    <Field label="Company" name="company" />
-                    <Field label="Phone" name="phone" type="tel" />
+                    <Field label={t("contact.form.company")} name="company" />
+                    <Field label={t("contact.form.phone")} name="phone" type="tel" />
                   </div>
-                  <Field label="Subject" name="subject" required />
+                  <Field label={t("contact.form.subject")} name="subject" required />
                   <div>
-                    <label className="block text-sm font-semibold text-navy mb-2">Message</label>
+                    <label className="block text-sm font-semibold text-primary mb-2">{t("contact.form.message")}</label>
                     <textarea
                       name="message"
                       required
                       rows={5}
                       className="w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
-                      placeholder="Tell us about your project, goals, and timeline..."
+                      placeholder={t("contact.form.placeholder")}
                     />
                   </div>
                   <Button type="submit" size="lg" disabled={sending} className="w-full sm:w-auto">
-                    {sending ? "Sending..." : <>Send message <Send /></>}
+                    {sending ? t("cta.sending") : <>{t("cta.send")} <Send /></>}
                   </Button>
                 </form>
               </div>
@@ -77,13 +79,13 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{i.label}</p>
-                    <p className="mt-1 text-base font-semibold text-navy">{i.value}</p>
+                    <p className="mt-1 text-base font-semibold text-primary">{i.value}</p>
                   </div>
                 </div>
               ))}
 
               <div className="card-zs hover:translate-y-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">Follow us</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">{t("contact.info.follow")}</p>
                 <div className="flex gap-3">
                   {[Linkedin, Twitter, Github].map((Icon, i) => (
                     <a
@@ -122,8 +124,8 @@ export default function Contact() {
 function Field({ label, name, type = "text", required = false }: { label: string; name: string; type?: string; required?: boolean }) {
   return (
     <div>
-      <label className="block text-sm font-semibold text-navy mb-2">
-        {label} {required && <span className="text-primary">*</span>}
+      <label className="block text-sm font-semibold text-primary mb-2">
+        {label} {required && <span className="text-secondary">*</span>}
       </label>
       <input
         type={type}
