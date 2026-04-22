@@ -1,41 +1,27 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Code2, Cloud, Layers, Shield, Rocket, Users, Star, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Code2, Cloud, Layers, Shield, Rocket, Users, Star, CheckCircle2, TestTube2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CtaBand from "@/components/sections/CtaBand";
 import SectionHeading from "@/components/sections/SectionHeading";
+import TrustStrip from "@/components/sections/TrustStrip";
+import { useLang } from "@/i18n/LanguageProvider";
 import heroImg from "@/assets/hero-tech.jpg";
 import portfolio1 from "@/assets/portfolio-1.jpg";
 import portfolio2 from "@/assets/portfolio-2.jpg";
 import portfolio3 from "@/assets/portfolio-3.jpg";
 
 const SERVICES = [
-  {
-    icon: Code2,
-    title: "Software Development",
-    desc: "Web, mobile, and platform engineering with clean architecture and tested code.",
-  },
-  {
-    icon: Cloud,
-    title: "DevOps & Cloud",
-    desc: "CI/CD, containers, and infrastructure-as-code that ship safely and scale predictably.",
-  },
-  {
-    icon: Layers,
-    title: "Digital Solutions",
-    desc: "Dashboards, integrations, and automations that turn workflows into competitive edge.",
-  },
-  {
-    icon: Shield,
-    title: "Consulting & Audit",
-    desc: "Architecture reviews, security audits, and roadmaps you can actually execute.",
-  },
+  { icon: Code2, titleKey: "svc.software.title", descKey: "svc.software.desc" },
+  { icon: Cloud, titleKey: "svc.devops.title", descKey: "svc.devops.desc" },
+  { icon: TestTube2, titleKey: "svc.qa.title", descKey: "svc.qa.desc" },
+  { icon: Layers, titleKey: "svc.digital.title", descKey: "svc.digital.desc" },
 ];
 
 const WHY = [
-  { icon: Rocket, title: "Ship faster", desc: "Lean delivery, weekly demos, no wasted sprints." },
-  { icon: Shield, title: "Built to last", desc: "Tested code, clean architecture, secure by default." },
-  { icon: Users, title: "Senior team only", desc: "Engineers with 8+ years building for production." },
-  { icon: CheckCircle2, title: "Transparent", desc: "Fixed scopes, clear pricing, weekly reports." },
+  { icon: Rocket, t: "home.why.ship", d: "home.why.shipDesc" },
+  { icon: Shield, t: "home.why.last", d: "home.why.lastDesc" },
+  { icon: Users, t: "home.why.senior", d: "home.why.seniorDesc" },
+  { icon: CheckCircle2, t: "home.why.transparent", d: "home.why.transparentDesc" },
 ];
 
 const PORTFOLIO = [
@@ -46,29 +32,33 @@ const PORTFOLIO = [
 
 const TESTIMONIALS = [
   {
-    quote: "Zinger Systems rebuilt our deployment pipeline in three weeks. Releases went from monthly to daily.",
+    quoteEn: "Zinger Systems rebuilt our deployment pipeline in three weeks. Releases went from monthly to daily.",
+    quoteFr: "Zinger Systems a reconstruit notre pipeline de déploiement en trois semaines. Nous sommes passés d'une release par mois à une par jour.",
     name: "Sarah Chen",
     role: "VP Engineering, Nova Finance",
   },
   {
-    quote: "They write the kind of code we would have written if we had the time. A true extension of our team.",
+    quoteEn: "They write the kind of code we would have written if we had the time. A true extension of our team.",
+    quoteFr: "Ils écrivent le genre de code que nous aurions écrit si nous en avions eu le temps. Une véritable extension de notre équipe.",
     name: "Marcus Bennett",
     role: "CTO, MediTrack",
   },
   {
-    quote: "Clear communication, fair pricing, and senior engineers from day one. We don't work with anyone else.",
+    quoteEn: "Clear communication, fair pricing, and senior engineers from day one. We don't work with anyone else.",
+    quoteFr: "Communication claire, tarifs justes et ingénieurs seniors dès le premier jour. Nous ne travaillons avec personne d'autre.",
     name: "Priya Raman",
     role: "Founder, Loop Commerce",
   },
 ];
 
 export default function Index() {
+  const { t, lang } = useLang();
   return (
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-hero text-white">
         <div className="absolute inset-0 grid-bg opacity-40" />
-        <div className="absolute top-20 -left-20 h-96 w-96 rounded-full bg-electric/30 blur-3xl" />
+        <div className="absolute top-20 -left-20 h-96 w-96 rounded-full bg-secondary/30 blur-3xl" />
         <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-cyan/15 blur-3xl" />
 
         <div className="container-zs relative py-20 md:py-28 lg:py-32">
@@ -76,32 +66,31 @@ export default function Index() {
             <div className="lg:col-span-6 animate-fade-up">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-cyan">
                 <span className="h-1.5 w-1.5 rounded-full bg-cyan animate-pulse" />
-                Software · DevOps · Digital Solutions
+                {t("home.hero.badge")}
               </span>
               <h1 className="mt-6 text-white">
-                Engineering excellence,{" "}
-                <span className="text-gradient">delivered on time.</span>
+                {t("home.hero.title1")}{" "}
+                <span className="text-gradient">{t("home.hero.title2")}</span>
               </h1>
               <p className="mt-6 text-lg md:text-xl text-white/75 leading-relaxed max-w-xl">
-                We build reliable software, automate your delivery pipeline, and design digital
-                products that move your business forward.
+                {t("home.hero.desc")}
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button asChild size="lg">
                   <Link to="/contact">
-                    Start a Project <ArrowRight />
+                    {t("cta.start")} <ArrowRight />
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline-light">
-                  <Link to="/services">Explore Services</Link>
+                  <Link to="/services">{t("cta.explore")}</Link>
                 </Button>
               </div>
 
               <div className="mt-12 grid grid-cols-3 gap-6 max-w-md">
                 {[
-                  { k: "120+", v: "Projects shipped" },
-                  { k: "98%", v: "Client retention" },
-                  { k: "12 yrs", v: "Avg experience" },
+                  { k: "120+", v: t("home.stats.projects") },
+                  { k: "98%", v: t("home.stats.retention") },
+                  { k: "12", v: t("home.stats.experience") },
                 ].map((s) => (
                   <div key={s.v}>
                     <div className="text-2xl md:text-3xl font-bold text-white">{s.k}</div>
@@ -127,27 +116,30 @@ export default function Index() {
         </div>
       </section>
 
+      {/* TRUST STRIP */}
+      <TrustStrip />
+
       {/* SERVICES */}
       <section className="section-pad bg-surface">
         <div className="container-zs">
           <SectionHeading
-            eyebrow="What We Do"
-            title="Services built for serious teams"
-            description="Four core practices, one delivery standard. Pick what you need — or combine them all."
+            eyebrowKey="home.services.eyebrow"
+            titleKey="home.services.title"
+            descriptionKey="home.services.desc"
           />
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s) => (
-              <div key={s.title} className="card-zs flex flex-col">
+              <div key={s.titleKey} className="card-zs flex flex-col">
                 <div className="icon-tile mb-5">
                   <s.icon className="h-6 w-6" strokeWidth={2} />
                 </div>
-                <h3 className="text-xl text-navy">{s.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">{s.desc}</p>
+                <h3 className="text-xl text-primary">{t(s.titleKey)}</h3>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">{t(s.descKey)}</p>
                 <Link
                   to="/services"
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2.5 transition-all"
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:gap-2.5 transition-all"
                 >
-                  Learn more <ArrowRight className="h-4 w-4" />
+                  {t("cta.learn")} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             ))}
@@ -162,23 +154,23 @@ export default function Index() {
             <div className="lg:col-span-5">
               <SectionHeading
                 align="left"
-                eyebrow="Why Choose Us"
-                title="Senior engineers. Predictable delivery."
-                description="We replace the chaos of typical agencies with the discipline of a great in-house team — at a fraction of the cost."
+                eyebrowKey="home.why.eyebrow"
+                titleKey="home.why.title"
+                descriptionKey="home.why.desc"
               />
               <Button asChild className="mt-8" size="lg">
-                <Link to="/about">More about us <ArrowRight /></Link>
+                <Link to="/about">{t("cta.more")} <ArrowRight /></Link>
               </Button>
             </div>
             <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
               {WHY.map((w) => (
-                <div key={w.title} className="flex gap-4">
+                <div key={w.t} className="flex gap-4">
                   <div className="icon-tile shrink-0">
                     <w.icon className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg text-navy">{w.title}</h3>
-                    <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{w.desc}</p>
+                    <h3 className="text-lg text-primary">{t(w.t)}</h3>
+                    <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{t(w.d)}</p>
                   </div>
                 </div>
               ))}
@@ -191,9 +183,9 @@ export default function Index() {
       <section className="section-pad bg-surface">
         <div className="container-zs">
           <SectionHeading
-            eyebrow="Selected Work"
-            title="Recent projects we're proud of"
-            description="A glimpse into what we've built for fintechs, healthcare platforms, and ambitious startups."
+            eyebrowKey="home.portfolio.eyebrow"
+            titleKey="home.portfolio.title"
+            descriptionKey="home.portfolio.desc"
           />
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {PORTFOLIO.map((p) => (
@@ -209,15 +201,15 @@ export default function Index() {
                   />
                 </div>
                 <div className="p-7">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">{p.tag}</p>
-                  <h3 className="mt-2 text-xl text-navy">{p.title}</h3>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-secondary">{p.tag}</p>
+                  <h3 className="mt-2 text-xl text-primary">{p.title}</h3>
                 </div>
               </Link>
             ))}
           </div>
           <div className="mt-12 text-center">
             <Button asChild variant="outline" size="lg">
-              <Link to="/portfolio">View all projects <ArrowRight /></Link>
+              <Link to="/portfolio">{t("cta.viewAll")} <ArrowRight /></Link>
             </Button>
           </div>
         </div>
@@ -227,23 +219,23 @@ export default function Index() {
       <section className="section-pad">
         <div className="container-zs">
           <SectionHeading
-            eyebrow="Client Voices"
-            title="What teams say about working with us"
+            eyebrowKey="home.testi.eyebrow"
+            titleKey="home.testi.title"
           />
           <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {TESTIMONIALS.map((t) => (
-              <figure key={t.name} className="card-zs flex flex-col">
+            {TESTIMONIALS.map((tt) => (
+              <figure key={tt.name} className="card-zs flex flex-col">
                 <div className="flex gap-0.5 text-cyan">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
-                <blockquote className="mt-5 text-base text-navy leading-relaxed flex-1">
-                  "{t.quote}"
+                <blockquote className="mt-5 text-base text-primary leading-relaxed flex-1">
+                  "{lang === "fr" ? tt.quoteFr : tt.quoteEn}"
                 </blockquote>
                 <figcaption className="mt-6 pt-6 border-t border-border">
-                  <div className="font-semibold text-navy text-sm">{t.name}</div>
-                  <div className="text-xs text-muted-foreground mt-0.5">{t.role}</div>
+                  <div className="font-semibold text-primary text-sm">{tt.name}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">{tt.role}</div>
                 </figcaption>
               </figure>
             ))}

@@ -1,47 +1,37 @@
-import { Target, Eye, Heart, Compass, Award, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { Target, Eye, Heart, Award, ShieldCheck, Sparkles, Users } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import SectionHeading from "@/components/sections/SectionHeading";
 import CtaBand from "@/components/sections/CtaBand";
+import { useLang } from "@/i18n/LanguageProvider";
 
 const PILLARS = [
-  {
-    icon: Target,
-    title: "Mission",
-    desc: "To help ambitious teams ship better software, faster — by combining engineering craft with operational discipline.",
-  },
-  {
-    icon: Eye,
-    title: "Vision",
-    desc: "A world where every product team has access to the same engineering excellence as the top 1% of tech companies.",
-  },
-  {
-    icon: Heart,
-    title: "Values",
-    desc: "Craft, candor, and customer outcomes. We measure ourselves by what we ship — not what we promise.",
-  },
+  { icon: Target, t: "about.mission.title", d: "about.mission.desc" },
+  { icon: Eye, t: "about.vision.title", d: "about.vision.desc" },
+  { icon: Heart, t: "about.values.title", d: "about.values.desc" },
 ];
 
 const APPROACH = [
-  { step: "01", title: "Discover", desc: "We start with the problem, not the tech. Workshops, interviews, and metrics." },
-  { step: "02", title: "Design", desc: "Architecture, UX, and a delivery plan with clear milestones and risk callouts." },
-  { step: "03", title: "Build", desc: "Weekly demos, pair-reviewed code, automated tests. No surprises at the end." },
-  { step: "04", title: "Operate", desc: "Monitoring, on-call, and iteration. Software is never done — and we know it." },
+  { step: "01", t: "about.approach.s1", d: "about.approach.s1d" },
+  { step: "02", t: "about.approach.s2", d: "about.approach.s2d" },
+  { step: "03", t: "about.approach.s3", d: "about.approach.s3d" },
+  { step: "04", t: "about.approach.s4", d: "about.approach.s4d" },
 ];
 
 const ACHIEVEMENTS = [
-  { icon: Award, label: "AWS Advanced Partner" },
-  { icon: ShieldCheck, label: "ISO 27001 Aligned" },
-  { icon: Sparkles, label: "Top 1% on Clutch" },
-  { icon: Users, label: "120+ Happy Clients" },
+  { icon: Award, key: "about.ach.aws" },
+  { icon: ShieldCheck, key: "about.ach.iso" },
+  { icon: Sparkles, key: "about.ach.clutch" },
+  { icon: Users, key: "about.ach.clients" },
 ];
 
 export default function About() {
+  const { t } = useLang();
   return (
     <>
       <PageHero
-        eyebrow="About Zinger Systems"
-        title="A senior engineering team you can actually talk to."
-        description="We're a remote-first studio of software, DevOps, and product engineers helping companies build the digital systems that run their business."
+        eyebrowKey="about.hero.eyebrow"
+        titleKey="about.hero.title"
+        descriptionKey="about.hero.desc"
       />
 
       {/* OUR STORY */}
@@ -51,25 +41,14 @@ export default function About() {
             <div className="lg:col-span-5">
               <SectionHeading
                 align="left"
-                eyebrow="Our Story"
-                title="Built by engineers, for engineering-driven teams."
+                eyebrowKey="about.story.eyebrow"
+                titleKey="about.story.title"
               />
             </div>
             <div className="lg:col-span-7 space-y-5 text-lg text-muted-foreground leading-relaxed">
-              <p>
-                Zinger Systems was founded by a small group of senior engineers tired of watching
-                great ideas die in messy delivery. We wanted to prove that product teams of any
-                size could ship like the best in the industry.
-              </p>
-              <p>
-                Today we partner with founders, CTOs, and product leaders across fintech,
-                healthcare, and SaaS — building, automating, and operating the systems that
-                power their businesses.
-              </p>
-              <p>
-                We stay small on purpose. Every engagement is staffed with senior people who care
-                about your outcome as much as you do.
-              </p>
+              <p>{t("about.story.p1")}</p>
+              <p>{t("about.story.p2")}</p>
+              <p>{t("about.story.p3")}</p>
             </div>
           </div>
         </div>
@@ -79,17 +58,17 @@ export default function About() {
       <section className="section-pad bg-surface">
         <div className="container-zs">
           <SectionHeading
-            eyebrow="What Drives Us"
-            title="Mission, Vision & Values"
+            eyebrowKey="about.mvv.eyebrow"
+            titleKey="about.mvv.title"
           />
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {PILLARS.map((p) => (
-              <div key={p.title} className="card-zs flex flex-col">
+              <div key={p.t} className="card-zs flex flex-col">
                 <div className="icon-tile mb-5">
                   <p.icon className="h-6 w-6" />
                 </div>
-                <h3 className="text-2xl text-navy">{p.title}</h3>
-                <p className="mt-3 text-muted-foreground leading-relaxed">{p.desc}</p>
+                <h3 className="text-2xl text-primary">{t(p.t)}</h3>
+                <p className="mt-3 text-muted-foreground leading-relaxed">{t(p.d)}</p>
               </div>
             ))}
           </div>
@@ -100,16 +79,16 @@ export default function About() {
       <section className="section-pad">
         <div className="container-zs">
           <SectionHeading
-            eyebrow="Our Approach"
-            title="A simple, repeatable way of working"
-            description="Same playbook, every project. It keeps quality high and surprises low."
+            eyebrowKey="about.approach.eyebrow"
+            titleKey="about.approach.title"
+            descriptionKey="about.approach.desc"
           />
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {APPROACH.map((a) => (
               <div key={a.step} className="card-zs">
                 <div className="text-5xl font-black text-gradient">{a.step}</div>
-                <h3 className="mt-4 text-xl text-navy">{a.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{a.desc}</p>
+                <h3 className="mt-4 text-xl text-primary">{t(a.t)}</h3>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{t(a.d)}</p>
               </div>
             ))}
           </div>
@@ -120,26 +99,23 @@ export default function About() {
       <section className="section-pad bg-surface">
         <div className="container-zs">
           <SectionHeading
-            eyebrow="Recognition"
-            title="Certifications & achievements"
+            eyebrowKey="about.ach.eyebrow"
+            titleKey="about.ach.title"
           />
           <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
             {ACHIEVEMENTS.map((a) => (
-              <div key={a.label} className="card-zs flex flex-col items-center text-center py-10">
+              <div key={a.key} className="card-zs flex flex-col items-center text-center py-10">
                 <div className="icon-tile mb-4">
                   <a.icon className="h-6 w-6" />
                 </div>
-                <p className="font-semibold text-navy">{a.label}</p>
+                <p className="font-semibold text-primary">{t(a.key)}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <CtaBand
-        title="Want to work with a team that actually delivers?"
-        description="Tell us about your project. We'll send back a clear plan, timeline, and budget within two business days."
-      />
+      <CtaBand titleKey="about.cta.title" descriptionKey="about.cta.desc" />
     </>
   );
 }

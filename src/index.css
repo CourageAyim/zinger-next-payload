@@ -10,10 +10,10 @@
 
 @layer base {
   :root {
-    /* Brand */
-    --navy: 215 75% 10%;          /* #0A1628 */
-    --navy-deep: 215 80% 7%;
-    --navy-soft: 215 50% 18%;
+    /* Brand — Dark Teal primary, Electric Blue secondary, Cyan accent */
+    --navy: 184 100% 9%;          /* #002D31 dark teal */
+    --navy-deep: 184 100% 6%;
+    --navy-soft: 186 60% 18%;
     --electric: 220 80% 48%;      /* #1A56DB */
     --electric-hover: 220 80% 42%;
     --cyan: 191 95% 43%;          /* #06AED4 */
@@ -21,47 +21,47 @@
 
     /* Surfaces */
     --background: 0 0% 100%;
-    --surface: 210 40% 98%;
-    --surface-2: 215 30% 96%;
-    --foreground: 215 75% 10%;
+    --surface: 186 30% 97%;
+    --surface-2: 186 25% 94%;
+    --foreground: 184 100% 9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 75% 10%;
+    --card-foreground: 184 100% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 75% 10%;
+    --popover-foreground: 184 100% 9%;
 
-    --primary: 220 80% 48%;       /* electric blue */
+    --primary: 184 100% 9%;       /* dark teal — primary brand */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 215 75% 10%;     /* navy */
+    --secondary: 220 80% 48%;     /* electric blue — secondary action */
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 215 25% 95%;
-    --muted-foreground: 215 18% 42%;
+    --muted: 186 20% 95%;
+    --muted-foreground: 186 15% 38%;
 
     --accent: 191 95% 43%;        /* cyan */
-    --accent-foreground: 215 75% 10%;
+    --accent-foreground: 184 100% 9%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 215 20% 90%;
-    --input: 215 20% 90%;
-    --ring: 220 80% 48%;
+    --border: 186 20% 88%;
+    --input: 186 20% 88%;
+    --ring: 184 100% 9%;
 
     --radius: 0.875rem;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(215 80% 7%) 0%, hsl(215 75% 14%) 55%, hsl(220 70% 22%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(184 100% 6%) 0%, hsl(184 90% 11%) 55%, hsl(186 70% 18%) 100%);
     --gradient-cta: linear-gradient(135deg, hsl(220 80% 48%) 0%, hsl(191 95% 43%) 100%);
-    --gradient-text: linear-gradient(90deg, hsl(220 90% 70%), hsl(191 95% 60%));
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(215 30% 98%) 100%);
+    --gradient-text: linear-gradient(90deg, hsl(191 95% 70%), hsl(184 80% 60%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(186 30% 98%) 100%);
 
     /* Shadows */
-    --shadow-card: 0 1px 2px hsl(215 30% 10% / 0.04), 0 8px 24px -8px hsl(215 30% 10% / 0.08);
-    --shadow-card-hover: 0 4px 8px hsl(215 30% 10% / 0.06), 0 24px 48px -12px hsl(220 80% 30% / 0.18);
-    --shadow-cta: 0 12px 32px -8px hsl(220 80% 48% / 0.45);
+    --shadow-card: 0 1px 2px hsl(184 50% 8% / 0.04), 0 8px 24px -8px hsl(184 50% 8% / 0.08);
+    --shadow-card-hover: 0 4px 8px hsl(184 50% 8% / 0.06), 0 24px 48px -12px hsl(184 80% 12% / 0.18);
+    --shadow-cta: 0 12px 32px -8px hsl(184 100% 9% / 0.45);
     --shadow-glow: 0 0 80px hsl(191 95% 43% / 0.25);
 
     /* Motion */
@@ -69,13 +69,13 @@
     --transition-base: 250ms var(--ease-out);
 
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 215 18% 30%;
-    --sidebar-primary: 215 75% 10%;
+    --sidebar-foreground: 186 18% 28%;
+    --sidebar-primary: 184 100% 9%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 215 25% 95%;
-    --sidebar-accent-foreground: 215 75% 10%;
-    --sidebar-border: 215 20% 90%;
-    --sidebar-ring: 220 80% 48%;
+    --sidebar-accent: 186 20% 95%;
+    --sidebar-accent-foreground: 184 100% 9%;
+    --sidebar-border: 186 20% 88%;
+    --sidebar-ring: 184 100% 9%;
   }
 }
 
@@ -98,7 +98,7 @@
   h1 { @apply text-4xl md:text-5xl lg:text-6xl; line-height: 1.05; }
   h2 { @apply text-3xl md:text-4xl lg:text-5xl; line-height: 1.1; }
   h3 { @apply text-2xl md:text-3xl; line-height: 1.2; }
-  ::selection { background: hsl(var(--electric) / 0.2); }
+  ::selection { background: hsl(var(--cyan) / 0.25); }
 }
 
 @layer components {
@@ -109,7 +109,7 @@
     @apply py-20 md:py-28 lg:py-32;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-secondary;
   }
   .text-gradient {
     background: var(--gradient-text);
@@ -128,13 +128,13 @@
   }
   .icon-tile {
     @apply inline-flex h-12 w-12 items-center justify-center rounded-xl;
-    background: linear-gradient(135deg, hsl(var(--electric) / 0.12), hsl(var(--cyan) / 0.12));
-    color: hsl(var(--electric));
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.10), hsl(var(--cyan) / 0.18));
+    color: hsl(var(--primary));
   }
   .grid-bg {
     background-image:
-      linear-gradient(hsl(var(--electric) / 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--electric) / 0.06) 1px, transparent 1px);
+      linear-gradient(hsl(var(--cyan) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--cyan) / 0.07) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 }
