@@ -5,43 +5,7 @@ import CtaBand from "@/components/sections/CtaBand";
 import TrustStrip from "@/components/sections/TrustStrip";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/i18n/LanguageProvider";
-import software from "@/assets/service-software.jpg";
-import devops from "@/assets/service-devops.jpg";
-import cloud from "@/assets/service-cloud.jpg";
-import digital from "@/assets/service-digital.jpg";
-
-const SERVICES = [
-  {
-    img: software,
-    titleKey: "svc.software.title",
-    descKey: "svc.software.desc",
-    benefits: ["svc.software.b1", "svc.software.b2", "svc.software.b3", "svc.software.b4"],
-  },
-  {
-    img: devops,
-    titleKey: "svc.devops.title",
-    descKey: "svc.devops.desc",
-    benefits: ["svc.devops.b1", "svc.devops.b2", "svc.devops.b3", "svc.devops.b4"],
-  },
-  {
-    img: digital,
-    titleKey: "svc.qa.title",
-    descKey: "svc.qa.desc",
-    benefits: ["svc.qa.b1", "svc.qa.b2", "svc.qa.b3", "svc.qa.b4"],
-  },
-  {
-    img: cloud,
-    titleKey: "svc.cloud.title",
-    descKey: "svc.cloud.desc",
-    benefits: ["svc.cloud.b1", "svc.cloud.b2", "svc.cloud.b3", "svc.cloud.b4"],
-  },
-  {
-    img: digital,
-    titleKey: "svc.digital.title",
-    descKey: "svc.digital.desc",
-    benefits: ["svc.digital.b1", "svc.digital.b2", "svc.digital.b3", "svc.digital.b4"],
-  },
-];
+import { SERVICES } from "@/data/services";
 
 export default function Services() {
   const { t } = useLang();
