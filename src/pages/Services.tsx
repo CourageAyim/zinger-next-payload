@@ -37,11 +37,16 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-                <Button asChild className="mt-9" size="lg">
-                  <Link to="/contact">
-                    {t("cta.discuss")} <ArrowRight />
-                  </Link>
-                </Button>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Button asChild size="lg">
+                    <Link to={`/services/${s.slug}`}>
+                      {t("cta.learn")} <ArrowRight />
+                    </Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <Link to="/contact">{t("cta.discuss")}</Link>
+                  </Button>
+                </div>
               </div>
               <div className="relative">
                 <div className="absolute inset-0 rounded-3xl bg-gradient-cta blur-3xl opacity-15" />
