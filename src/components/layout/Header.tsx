@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
 import { SERVICES } from "@/data/services";
 import logoMark from "@/assets/zinger-mark-dark.jpeg";
 
@@ -19,7 +20,6 @@ export default function Header() {
     { to: "/", label: t("nav.home") },
     { to: "/about", label: t("nav.about") },
     { to: "/services", label: t("nav.services"), hasMenu: true },
-    { to: "/industries", label: t("nav.industries") },
     { to: "/portfolio", label: t("nav.portfolio") },
     { to: "/blog", label: t("nav.blog") },
     { to: "/contact", label: t("nav.contact") },
@@ -41,7 +41,7 @@ export default function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "bg-background/85 backdrop-blur-lg border-b border-border/60 shadow-sm" : "bg-transparent",
+        scrolled ? "bg-background/85 backdrop-blur-lg border-b border-border/60 shadow-sm" : "bg-background/60 backdrop-blur-sm",
       )}
     >
       <div className="container-zs flex h-20 items-center justify-between gap-4">
@@ -133,13 +133,15 @@ export default function Header() {
         </nav>
 
         <div className="hidden xl:flex items-center gap-3">
+          <ThemeToggle />
           <LanguageSwitcher />
           <Button asChild size="sm">
-            <Link to="/contact">{t("nav.cta")}</Link>
+            <Link to="/contact">{t("cta.engineer")}</Link>
           </Button>
         </div>
 
         <div className="xl:hidden flex items-center gap-2">
+          <ThemeToggle />
           <LanguageSwitcher />
           <button
             className="p-2 rounded-lg text-foreground"
@@ -205,7 +207,7 @@ export default function Header() {
               ),
             )}
             <Button asChild className="mt-3">
-              <Link to="/contact">{t("nav.cta")}</Link>
+              <Link to="/contact">{t("cta.engineer")}</Link>
             </Button>
           </div>
         </div>
