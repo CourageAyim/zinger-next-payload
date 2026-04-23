@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import CtaBand from "@/components/sections/CtaBand";
@@ -6,20 +7,9 @@ import SectionHeading from "@/components/sections/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
-import p1 from "@/assets/portfolio-1.jpg";
-import p2 from "@/assets/portfolio-2.jpg";
-import p3 from "@/assets/portfolio-3.jpg";
+import { PROJECTS } from "@/data/projects";
 
 const FILTERS = ["All", "Fintech", "Healthcare", "E-commerce", "SaaS"];
-
-const PROJECTS = [
-  { img: p1, title: "Nova Finance Dashboard", category: "Fintech", tags: ["SaaS", "React", "AWS"] },
-  { img: p2, title: "MediTrack Patient Portal", category: "Healthcare", tags: ["Mobile", "HIPAA"] },
-  { img: p3, title: "Loop Commerce Storefront", category: "E-commerce", tags: ["Web", "Next.js"] },
-  { img: p1, title: "PayStream Payment Rail", category: "Fintech", tags: ["Backend", "Go"] },
-  { img: p2, title: "ClinicSync Scheduling", category: "Healthcare", tags: ["SaaS", "Web"] },
-  { img: p3, title: "Vault SaaS Admin", category: "SaaS", tags: ["Dashboard", "TypeScript"] },
-];
 
 export default function Portfolio() {
   const [filter, setFilter] = useState("All");
@@ -56,8 +46,12 @@ export default function Portfolio() {
 
           {/* Grid */}
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((p, i) => (
-              <article key={`${p.title}-${i}`} className="group card-zs p-0 overflow-hidden">
+            {visible.map((p) => (
+              <Link
+                key={p.slug}
+                to={`/portfolio/${p.slug}`}
+                className="group card-zs p-0 overflow-hidden block"
+              >
                 <div className="aspect-[4/3] overflow-hidden bg-muted">
                   <img
                     src={p.img}
@@ -76,10 +70,13 @@ export default function Portfolio() {
                       </span>
                     ))}
                   </div>
-                  <h3 className="text-xl text-primary">{p.title}</h3>
+                  <h3 className="text-xl text-primary group-hover:text-secondary transition-colors">{p.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{p.category}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary">
+                    {t("cta.learn")} <ArrowRight className="h-4 w-4" />
+                  </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
