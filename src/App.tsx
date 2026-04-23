@@ -8,6 +8,7 @@ import SiteLayout from "@/components/layout/SiteLayout";
 import Index from "./pages/Index.tsx";
 import About from "./pages/About.tsx";
 import Services from "./pages/Services.tsx";
+import ServiceDetail from "./pages/ServiceDetail.tsx";
 import Industries from "./pages/Industries.tsx";
 import Portfolio from "./pages/Portfolio.tsx";
 import ProjectDetail from "./pages/ProjectDetail.tsx";
@@ -29,6 +30,7 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/services/:slug" element={<ServiceDetail />} />
               <Route path="/industries" element={<Industries />} />
               <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/portfolio/:slug" element={<ProjectDetail />} />
