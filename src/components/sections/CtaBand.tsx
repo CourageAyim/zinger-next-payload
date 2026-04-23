@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/i18n/LanguageProvider";
 
@@ -12,10 +12,13 @@ interface Props {
   secondaryTo?: string;
 }
 
+/**
+ * Global contact band. Defaults: "Speak with an Engineer" + "Book a Meeting".
+ */
 export default function CtaBand({
   titleKey = "about.cta.title",
   descriptionKey = "about.cta.desc",
-  primaryKey = "cta.start",
+  primaryKey = "cta.engineer",
   primaryTo = "/contact",
   secondaryKey = "cta.book",
   secondaryTo = "/contact",
@@ -41,7 +44,9 @@ export default function CtaBand({
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline-light">
-                <Link to={secondaryTo}>{t(secondaryKey)}</Link>
+                <Link to={secondaryTo}>
+                  <Calendar className="h-4 w-4" /> {t(secondaryKey)}
+                </Link>
               </Button>
             </div>
           </div>

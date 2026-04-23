@@ -4,19 +4,19 @@
 
 /* ============================================
    ZINGER SYSTEMS — DESIGN SYSTEM
-   Navy / Electric Blue / Cyan
+   Dark Teal / Electric Blue / Cyan
    All colors in HSL.
    ============================================ */
 
 @layer base {
   :root {
-    /* Brand — Dark Teal primary, Electric Blue secondary, Cyan accent */
-    --navy: 184 100% 9%;          /* #002D31 dark teal */
+    /* Brand */
+    --navy: 184 100% 9%;
     --navy-deep: 184 100% 6%;
     --navy-soft: 186 60% 18%;
-    --electric: 220 80% 48%;      /* #1A56DB */
+    --electric: 220 80% 48%;
     --electric-hover: 220 80% 42%;
-    --cyan: 191 95% 43%;          /* #06AED4 */
+    --cyan: 191 95% 43%;
     --cyan-soft: 191 95% 92%;
 
     /* Surfaces */
@@ -31,16 +31,16 @@
     --popover: 0 0% 100%;
     --popover-foreground: 184 100% 9%;
 
-    --primary: 184 100% 9%;       /* dark teal — primary brand */
+    --primary: 184 100% 9%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 80% 48%;     /* electric blue — secondary action */
+    --secondary: 220 80% 48%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 186 20% 95%;
     --muted-foreground: 186 15% 38%;
 
-    --accent: 191 95% 43%;        /* cyan */
+    --accent: 191 95% 43%;
     --accent-foreground: 184 100% 9%;
 
     --destructive: 0 84% 60%;
@@ -52,19 +52,16 @@
 
     --radius: 0.875rem;
 
-    /* Gradients */
     --gradient-hero: linear-gradient(135deg, hsl(184 100% 6%) 0%, hsl(184 90% 11%) 55%, hsl(186 70% 18%) 100%);
     --gradient-cta: linear-gradient(135deg, hsl(220 80% 48%) 0%, hsl(191 95% 43%) 100%);
     --gradient-text: linear-gradient(90deg, hsl(191 95% 70%), hsl(184 80% 60%));
     --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(186 30% 98%) 100%);
 
-    /* Shadows */
     --shadow-card: 0 1px 2px hsl(184 50% 8% / 0.04), 0 8px 24px -8px hsl(184 50% 8% / 0.08);
     --shadow-card-hover: 0 4px 8px hsl(184 50% 8% / 0.06), 0 24px 48px -12px hsl(184 80% 12% / 0.18);
     --shadow-cta: 0 12px 32px -8px hsl(184 100% 9% / 0.45);
     --shadow-glow: 0 0 80px hsl(191 95% 43% / 0.25);
 
-    /* Motion */
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --transition-base: 250ms var(--ease-out);
 
@@ -76,6 +73,41 @@
     --sidebar-accent-foreground: 184 100% 9%;
     --sidebar-border: 186 20% 88%;
     --sidebar-ring: 184 100% 9%;
+  }
+
+  .dark {
+    --background: 186 40% 6%;
+    --surface: 186 35% 9%;
+    --surface-2: 186 30% 12%;
+    --foreground: 186 20% 94%;
+
+    --card: 186 35% 10%;
+    --card-foreground: 186 20% 94%;
+
+    --popover: 186 35% 10%;
+    --popover-foreground: 186 20% 94%;
+
+    --primary: 191 95% 70%;          /* lighter cyan as primary text-on-dark */
+    --primary-foreground: 184 100% 9%;
+
+    --secondary: 191 95% 55%;
+    --secondary-foreground: 184 100% 9%;
+
+    --muted: 186 30% 14%;
+    --muted-foreground: 186 15% 65%;
+
+    --accent: 191 95% 55%;
+    --accent-foreground: 184 100% 9%;
+
+    --border: 186 25% 18%;
+    --input: 186 25% 18%;
+    --ring: 191 95% 55%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(184 100% 5%) 0%, hsl(184 80% 9%) 55%, hsl(186 60% 14%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(186 35% 10%) 0%, hsl(186 35% 8%) 100%);
+
+    --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.3), 0 8px 24px -8px hsl(0 0% 0% / 0.4);
+    --shadow-card-hover: 0 4px 8px hsl(0 0% 0% / 0.4), 0 24px 48px -12px hsl(0 0% 0% / 0.5);
   }
 }
 

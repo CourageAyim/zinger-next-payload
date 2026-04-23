@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Linkedin, Twitter, Github, Mail } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { SERVICES } from "@/data/services";
 import logoMark from "@/assets/zinger-mark-dark.jpeg";
 
 export default function Footer() {
@@ -19,26 +20,24 @@ export default function Footer() {
     },
     {
       title: t("footer.services"),
-      links: [
-        { to: "/services", label: t("svc.software.title") },
-        { to: "/services", label: t("svc.devops.title") },
-        { to: "/services", label: t("svc.qa.title") },
-        { to: "/services", label: t("svc.cloud.title") },
-      ],
+      links: SERVICES.slice(0, 4).map((s) => ({
+        to: `/services/${s.slug}`,
+        label: t(s.titleKey),
+      })),
     },
     {
-      title: t("footer.industries"),
+      title: t("footer.resources"),
       links: [
-        { to: "/industries", label: t("ind.startup.title") },
-        { to: "/industries", label: t("ind.sme.title") },
-        { to: "/industries", label: t("ind.enterprise.title") },
-        { to: "/industries", label: t("ind.ngo.title") },
+        { to: "/blog", label: t("nav.blog") },
+        { to: "/portfolio", label: t("cta.viewPortfolio") },
+        { to: "/contact", label: t("cta.engineer") },
+        { to: "/contact", label: t("cta.book") },
       ],
     },
   ];
 
   return (
-    <footer className="bg-primary text-white/80">
+    <footer className="bg-navy text-white/80">
       <div className="container-zs py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -62,7 +61,7 @@ export default function Footer() {
                 <a
                   key={i}
                   href="#"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 hover:bg-secondary hover:border-secondary transition-colors"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 hover:bg-cyan hover:border-cyan hover:text-navy transition-colors"
                   aria-label="Social"
                 >
                   <Icon className="h-4 w-4" />
@@ -96,8 +95,16 @@ export default function Footer() {
               {t("footer.contact")}
             </h4>
             <ul className="space-y-3 text-sm text-white/65">
-              <li>hello@zingersystems.com</li>
-              <li>+1 (555) 010-2024</li>
+              <li>
+                <a href="mailto:hello@zingersystems.com" className="hover:text-cyan transition-colors">
+                  hello@zingersystems.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+15550102024" className="hover:text-cyan transition-colors">
+                  +1 (555) 010-2024
+                </a>
+              </li>
               <li>{t("contact.info.locationVal")}</li>
             </ul>
           </div>

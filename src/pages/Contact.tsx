@@ -1,19 +1,51 @@
 import { useState } from "react";
-import { Mail, Phone, MapPin, Clock, Send, Linkedin, Twitter, Github } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Mail, Phone, MapPin, Clock, Send, Linkedin, Twitter, Github, MessageCircle, Calendar, ArrowRight } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useLang } from "@/i18n/LanguageProvider";
+
+const EMAIL = "hello@zingersystems.com";
+const PHONE_DISPLAY = "+1 (555) 010-2024";
+const PHONE_HREF = "+15550102024";
+const WHATSAPP_NUMBER = "15550102024";
+const WHATSAPP_DISPLAY = "+1 (555) 010-2024";
 
 export default function Contact() {
   const [sending, setSending] = useState(false);
   const { t } = useLang();
 
   const INFO = [
-    { icon: Mail, label: t("contact.info.email"), value: "hello@zingersystems.com" },
-    { icon: Phone, label: t("contact.info.phone"), value: "+1 (555) 010-2024" },
-    { icon: MapPin, label: t("contact.info.location"), value: t("contact.info.locationVal") },
-    { icon: Clock, label: t("contact.info.response"), value: t("contact.info.responseVal") },
+    {
+      icon: Mail,
+      label: t("contact.info.email"),
+      value: EMAIL,
+      href: `mailto:${EMAIL}`,
+    },
+    {
+      icon: Phone,
+      label: t("contact.info.phone"),
+      value: PHONE_DISPLAY,
+      href: `tel:${PHONE_HREF}`,
+    },
+    {
+      icon: MessageCircle,
+      label: t("contact.info.whatsapp"),
+      value: WHATSAPP_DISPLAY,
+      href: `https://wa.me/${WHATSAPP_NUMBER}`,
+      external: true,
+    },
+    {
+      icon: MapPin,
+      label: t("contact.info.location"),
+      value: t("contact.info.locationVal"),
+    },
+    {
+      icon: Clock,
+      label: t("contact.info.response"),
+      value: t("contact.info.responseVal"),
+    },
   ];
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -28,11 +60,33 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero
-        eyebrowKey="contact.hero.eyebrow"
-        titleKey="contact.hero.title"
-        descriptionKey="contact.hero.desc"
-      />
+      <PageHero eyebrowKey="contact.hero.eyebrow" titleKey="contact.hero.title" descriptionKey="contact.hero.desc" />
+
+      {/* QUICK CTA STRIP */}
+      <section className="bg-surface border-b border-border">
+        <div className="container-zs py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <h2 className="text-xl text-primary">{t("contact.cta.title")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("contact.cta.desc")}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild>
+              <a href={`tel:${PHONE_HREF}`}>{t("cta.engineer")} <ArrowRight /></a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="h-4 w-4" /> {t("cta.whatsapp")}
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/contact"><Calendar className="h-4 w-4" /> {t("cta.book")}</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/contact">{t("cta.hire")}</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
 
       <section className="section-pad">
         <div className="container-zs">
@@ -72,25 +126,48 @@ export default function Contact() {
 
             {/* Info */}
             <div className="lg:col-span-5 space-y-4">
-              {INFO.map((i) => (
-                <div key={i.label} className="card-zs flex items-start gap-4 hover:translate-y-0">
-                  <div className="icon-tile shrink-0">
-                    <i.icon className="h-5 w-5" />
+              {INFO.map((i) => {
+                const Inner = (
+                  <>
+                    <div className="icon-tile shrink-0">
+                      <i.icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{i.label}</p>
+                      <p className="mt-1 text-base font-semibold text-primary">{i.value}</p>
+                    </div>
+                  </>
+                );
+                return i.href ? (
+                  <a
+                    key={i.label}
+                    href={i.href}
+                    target={i.external ? "_blank" : undefined}
+                    rel={i.external ? "noopener noreferrer" : undefined}
+                    className="card-zs flex items-start gap-4 hover:translate-y-0 hover:border-secondary"
+                  >
+                    {Inner}
+                  </a>
+                ) : (
+                  <div key={i.label} className="card-zs flex items-start gap-4 hover:translate-y-0">
+                    {Inner}
                   </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{i.label}</p>
-                    <p className="mt-1 text-base font-semibold text-primary">{i.value}</p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
 
               <div className="card-zs hover:translate-y-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">{t("contact.info.follow")}</p>
                 <div className="flex gap-3">
-                  {[Linkedin, Twitter, Github].map((Icon, i) => (
+                  {[
+                    { Icon: Linkedin, href: "https://linkedin.com" },
+                    { Icon: Twitter, href: "https://twitter.com" },
+                    { Icon: Github, href: "https://github.com" },
+                  ].map(({ Icon, href }, i) => (
                     <a
                       key={i}
-                      href="#"
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="grid h-11 w-11 place-items-center rounded-full bg-surface border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors"
                       aria-label="Social link"
                     >
