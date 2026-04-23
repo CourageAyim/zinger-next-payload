@@ -11,6 +11,7 @@ export interface ProjectContent {
   client: { en: string; fr: string };
   industry: { en: string; fr: string };
   duration: { en: string; fr: string };
+  cost?: { en: string; fr: string };
   services: { en: string[]; fr: string[] };
   overview: { en: string; fr: string };
   challenge: { en: string; fr: string };
@@ -30,7 +31,16 @@ export interface Project {
   title: string;
   category: "Fintech" | "Healthcare" | "E-commerce" | "SaaS";
   tags: string[];
+  techStack: string[];
+  /** Slugs of services this project showcases */
+  serviceSlugs: string[];
   tagline: { en: string; fr: string };
+  /** One-line summaries used on listing cards */
+  summary: {
+    challenge: { en: string; fr: string };
+    solution: { en: string; fr: string };
+    impact: { en: string; fr: string };
+  };
   content: ProjectContent;
 }
 
@@ -41,14 +51,31 @@ export const PROJECTS: Project[] = [
     title: "Nova Finance Dashboard",
     category: "Fintech",
     tags: ["SaaS", "React", "AWS"],
+    techStack: ["React", "Node.js", "AWS", "PostgreSQL", "Terraform"],
+    serviceSlugs: ["custom-software-development", "devops-automation", "cloud-infrastructure"],
     tagline: {
       en: "A real-time analytics platform for a growing fintech.",
       fr: "Une plateforme d'analyse en temps réel pour une fintech en croissance.",
+    },
+    summary: {
+      challenge: {
+        en: "Monthly releases, manual deploys, and reporting tools that couldn't keep up with the data.",
+        fr: "Des releases mensuelles, des déploiements manuels et des outils de reporting dépassés.",
+      },
+      solution: {
+        en: "Streaming React front-end, containerized AWS services, and a hardened CI/CD pipeline.",
+        fr: "Front-end React en streaming, services AWS conteneurisés et pipeline CI/CD durci.",
+      },
+      impact: {
+        en: "30× faster releases, 60% fewer incidents, 99.99% uptime.",
+        fr: "Releases 30× plus rapides, 60% d'incidents en moins, 99,99% de disponibilité.",
+      },
     },
     content: {
       client: { en: "Nova Finance", fr: "Nova Finance" },
       industry: { en: "Fintech", fr: "Fintech" },
       duration: { en: "6 months", fr: "6 mois" },
+      cost: { en: "$120k – $160k", fr: "120 k$ – 160 k$" },
       services: {
         en: ["Product engineering", "DevOps & CI/CD", "Cloud architecture"],
         fr: ["Ingénierie produit", "DevOps & CI/CD", "Architecture cloud"],
@@ -98,14 +125,31 @@ export const PROJECTS: Project[] = [
     title: "MediTrack Patient Portal",
     category: "Healthcare",
     tags: ["Mobile", "HIPAA"],
+    techStack: ["React Native", "Node.js", "PostgreSQL", "AWS", "FHIR"],
+    serviceSlugs: ["custom-software-development", "cloud-infrastructure", "software-testing-qa"],
     tagline: {
       en: "A HIPAA-compliant mobile portal connecting patients and care teams.",
       fr: "Un portail mobile conforme HIPAA reliant patients et équipes soignantes.",
+    },
+    summary: {
+      challenge: {
+        en: "Patient data scattered across three legacy systems with no mobile experience.",
+        fr: "Données patients réparties sur trois systèmes hérités, sans expérience mobile.",
+      },
+      solution: {
+        en: "Cross-platform mobile app, integration layer, and HIPAA-aligned security baseline.",
+        fr: "App mobile multi-plateformes, couche d'intégration et base de sécurité conforme HIPAA.",
+      },
+      impact: {
+        en: "180k patients onboarded, support tickets down 45%, full HIPAA compliance.",
+        fr: "180k patients embarqués, tickets en baisse de 45%, conformité HIPAA complète.",
+      },
     },
     content: {
       client: { en: "MediTrack Health", fr: "MediTrack Health" },
       industry: { en: "Healthcare", fr: "Santé" },
       duration: { en: "8 months", fr: "8 mois" },
+      cost: { en: "$180k – $220k", fr: "180 k$ – 220 k$" },
       services: {
         en: ["Mobile development", "Secure cloud", "Compliance engineering"],
         fr: ["Développement mobile", "Cloud sécurisé", "Ingénierie de conformité"],
@@ -155,14 +199,31 @@ export const PROJECTS: Project[] = [
     title: "Loop Commerce Storefront",
     category: "E-commerce",
     tags: ["Web", "Next.js"],
+    techStack: ["Next.js", "TypeScript", "GraphQL", "Cloudflare", "Vercel"],
+    serviceSlugs: ["custom-software-development", "cloud-infrastructure"],
     tagline: {
       en: "A high-performance storefront rebuilt for global growth.",
       fr: "Une boutique haute performance reconstruite pour une croissance mondiale.",
+    },
+    summary: {
+      challenge: {
+        en: "Slow monolithic storefront blocking conversion and global expansion.",
+        fr: "Boutique monolithique lente bloquant conversion et expansion internationale.",
+      },
+      solution: {
+        en: "Headless Next.js storefront with edge-cached catalog and easy localization.",
+        fr: "Boutique headless Next.js avec catalogue edge-cached et localisation facilitée.",
+      },
+      impact: {
+        en: "+28% conversion, page loads under 1.2s, three new regions launched in a quarter.",
+        fr: "+28% de conversion, chargement <1,2s, trois régions lancées en un trimestre.",
+      },
     },
     content: {
       client: { en: "Loop Commerce", fr: "Loop Commerce" },
       industry: { en: "E-commerce", fr: "E-commerce" },
       duration: { en: "5 months", fr: "5 mois" },
+      cost: { en: "$95k – $130k", fr: "95 k$ – 130 k$" },
       services: {
         en: ["Web engineering", "Performance", "Headless commerce"],
         fr: ["Ingénierie web", "Performance", "Commerce headless"],
@@ -212,14 +273,31 @@ export const PROJECTS: Project[] = [
     title: "PayStream Payment Rail",
     category: "Fintech",
     tags: ["Backend", "Go"],
+    techStack: ["Go", "Kafka", "Kubernetes", "Datadog", "PostgreSQL"],
+    serviceSlugs: ["custom-software-development", "devops-automation", "software-testing-qa"],
     tagline: {
       en: "A high-throughput payment rail engineered for reliability.",
       fr: "Un rail de paiement à haut débit conçu pour la fiabilité.",
+    },
+    summary: {
+      challenge: {
+        en: "Existing rail couldn't keep up at peak hours; partial outages were costing real revenue.",
+        fr: "Rail existant en surchauffe aux heures de pointe ; pannes partielles coûteuses.",
+      },
+      solution: {
+        en: "Event-driven Go core with end-to-end observability and production-traffic load tests.",
+        fr: "Cœur Go événementiel avec observabilité de bout en bout et tests de charge réalistes.",
+      },
+      impact: {
+        en: "5× peak throughput, 180ms p95 latency, zero unplanned downtime in 12 months.",
+        fr: "Débit ×5 en pointe, latence p95 180ms, aucune indisponibilité en 12 mois.",
+      },
     },
     content: {
       client: { en: "PayStream", fr: "PayStream" },
       industry: { en: "Fintech", fr: "Fintech" },
       duration: { en: "9 months", fr: "9 mois" },
+      cost: { en: "$220k – $280k", fr: "220 k$ – 280 k$" },
       services: {
         en: ["Backend engineering", "Distributed systems", "Observability"],
         fr: ["Ingénierie backend", "Systèmes distribués", "Observabilité"],
@@ -261,14 +339,31 @@ export const PROJECTS: Project[] = [
     title: "ClinicSync Scheduling",
     category: "Healthcare",
     tags: ["SaaS", "Web"],
+    techStack: ["React", "Node.js", "PostgreSQL", "Redis", "AWS"],
+    serviceSlugs: ["custom-software-development", "digital-solutions-analytics"],
     tagline: {
       en: "A scheduling SaaS that gave clinics back their day.",
       fr: "Un SaaS de planification qui a redonné du temps aux cliniques.",
+    },
+    summary: {
+      challenge: {
+        en: "Clinics juggling rigid or generic tools that slowed down booking and admin.",
+        fr: "Cliniques jonglant entre outils rigides ou génériques qui ralentissaient tout.",
+      },
+      solution: {
+        en: "Focused SaaS with fast booking, granular roles, and EMR connector framework.",
+        fr: "SaaS ciblé avec réservation rapide, rôles fins et connecteurs EMR.",
+      },
+      impact: {
+        en: "Booking 70% faster, no-shows down 32%, adopted by 90+ clinics in year one.",
+        fr: "Réservation 70% plus rapide, absences -32%, plus de 90 cliniques en an 1.",
+      },
     },
     content: {
       client: { en: "ClinicSync", fr: "ClinicSync" },
       industry: { en: "Healthcare", fr: "Santé" },
       duration: { en: "7 months", fr: "7 mois" },
+      cost: { en: "$140k – $180k", fr: "140 k$ – 180 k$" },
       services: {
         en: ["SaaS product", "Web engineering", "Integrations"],
         fr: ["Produit SaaS", "Ingénierie web", "Intégrations"],
@@ -310,14 +405,31 @@ export const PROJECTS: Project[] = [
     title: "Vault SaaS Admin",
     category: "SaaS",
     tags: ["Dashboard", "TypeScript"],
+    techStack: ["TypeScript", "React", "GraphQL", "PostgreSQL", "Auth0"],
+    serviceSlugs: ["custom-software-development", "digital-solutions-analytics"],
     tagline: {
       en: "A unified admin console for a fast-growing SaaS.",
       fr: "Une console d'administration unifiée pour un SaaS en forte croissance.",
+    },
+    summary: {
+      challenge: {
+        en: "Internal teams managing customers, billing, and flags across half a dozen tools.",
+        fr: "Équipes internes jonglant clients, facturation et flags sur six outils.",
+      },
+      solution: {
+        en: "TypeScript admin with shared components, RBAC, and built-in audit logs.",
+        fr: "Console TypeScript avec composants partagés, RBAC et logs d'audit intégrés.",
+      },
+      impact: {
+        en: "Onboarding cut weeks → days, support 40% faster, zero unauthorized changes.",
+        fr: "Formation semaines → jours, support 40% plus rapide, zéro changement non autorisé.",
+      },
     },
     content: {
       client: { en: "Vault", fr: "Vault" },
       industry: { en: "SaaS", fr: "SaaS" },
       duration: { en: "4 months", fr: "4 mois" },
+      cost: { en: "$80k – $110k", fr: "80 k$ – 110 k$" },
       services: {
         en: ["Product engineering", "Design system", "Internal tooling"],
         fr: ["Ingénierie produit", "Design system", "Outils internes"],
@@ -357,3 +469,12 @@ export const PROJECTS: Project[] = [
 
 export const getProjectBySlug = (slug: string) =>
   PROJECTS.find((p) => p.slug === slug);
+
+export const getProjectsByService = (serviceSlug: string) =>
+  PROJECTS.filter((p) => p.serviceSlugs.includes(serviceSlug));
+
+export const getSimilarProjects = (slug: string, max = 3) => {
+  const current = getProjectBySlug(slug);
+  if (!current) return [];
+  return PROJECTS.filter((p) => p.slug !== slug && p.category === current.category).slice(0, max);
+};
