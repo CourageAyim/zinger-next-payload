@@ -44,7 +44,7 @@ export default function Services() {
                     </Link>
                   </Button>
                   <Button asChild size="lg" variant="outline">
-                    <Link to="/contact">{t("cta.discuss")}</Link>
+                    <Link to="/contact">{t("cta.engineer")}</Link>
                   </Button>
                 </div>
               </div>
@@ -53,8 +53,6 @@ export default function Services() {
                 <img
                   src={s.img}
                   alt={t(s.titleKey)}
-                  width={1200}
-                  height={900}
                   loading="lazy"
                   className="relative rounded-3xl shadow-card border border-border/60"
                 />
@@ -64,10 +62,17 @@ export default function Services() {
         </section>
       ))}
 
+      <section className="pb-8 -mt-4">
+        <div className="container-zs flex flex-wrap justify-center gap-3">
+          <Button asChild size="lg" variant="outline">
+            <Link to="/contact">{t("cta.hire")} <ArrowRight /></Link>
+          </Button>
+        </div>
+      </section>
+
       <CtaBand
         titleKey="services.cta.title"
         descriptionKey="services.cta.desc"
-        primaryKey="cta.book"
       />
     </>
   );

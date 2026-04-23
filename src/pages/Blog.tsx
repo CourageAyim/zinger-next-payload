@@ -1,35 +1,29 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, Calendar, Search } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import CtaBand from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
-import featured from "@/assets/blog-featured.jpg";
-import p1 from "@/assets/portfolio-1.jpg";
-import p2 from "@/assets/portfolio-2.jpg";
-import p3 from "@/assets/portfolio-3.jpg";
-import devops from "@/assets/service-devops.jpg";
-import cloud from "@/assets/service-cloud.jpg";
-import digital from "@/assets/service-digital.jpg";
+import { POSTS, FEATURED_POST } from "@/data/posts";
 
-const CATEGORIES = ["All", "Engineering", "DevOps", "Cloud", "Product", "Industry"];
-
-const POSTS = [
-  { img: p1, title: "Why your CI pipeline is your most underrated product", category: "DevOps", date: "Apr 12, 2026", excerpt: "Treating your pipeline like a product is the single biggest leverage point most teams miss." },
-  { img: devops, title: "Kubernetes vs ECS: a pragmatic 2026 comparison", category: "Cloud", date: "Apr 04, 2026", excerpt: "Both run containers. The honest tradeoffs are about team size, not technology." },
-  { img: p2, title: "Designing dashboards people actually use", category: "Product", date: "Mar 28, 2026", excerpt: "Density, hierarchy, and one ruthless rule that fixes 80% of dashboards we audit." },
-  { img: cloud, title: "Cutting your AWS bill without hurting performance", category: "Cloud", date: "Mar 19, 2026", excerpt: "Six FinOps wins we apply on almost every client engagement." },
-  { img: p3, title: "Migrating a monolith without freezing features", category: "Engineering", date: "Mar 10, 2026", excerpt: "The strangler-fig pattern, with the awkward parts no one writes about." },
-  { img: digital, title: "Healthcare integrations: what we learned the hard way", category: "Industry", date: "Mar 02, 2026", excerpt: "HL7, FHIR, and the human side of clinical data exchange." },
-];
-
-const SIDEBAR_RECENT = POSTS.slice(0, 4);
+const CATEGORIES = ["All", "News", "Development", "DevOps", "Design"] as const;
 
 export default function Blog() {
-  const [filter, setFilter] = useState("All");
-  const visible = filter === "All" ? POSTS : POSTS.filter((p) => p.category === filter);
-  const { t } = useLang();
+  const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>("All");
+  const [query, setQuery] = useState("");
+  const { t, lang } = useLang();
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return POSTS.filter((p) => filter === "All" || p.category === filter).filter((p) => {
+      if (!q) return true;
+      return (p.title[lang] + " " + p.excerpt[lang] + " " + p.category).toLowerCase().includes(q);
+    });
+  }, [filter, query, lang]);
+
+  const news = filtered.filter((p) => p.type === "news" && p.slug !== FEATURED_POST.slug);
+  const articles = filtered.filter((p) => p.type === "article");
 
   return (
     <>
@@ -39,22 +33,24 @@ export default function Blog() {
         descriptionKey="blog.hero.desc"
       />
 
-      {/* FEATURED */}
+      {/* FEATURED NEWS */}
       <section className="section-pad">
         <div className="container-zs">
           <article className="grid gap-10 lg:grid-cols-2 items-center">
             <div className="rounded-3xl overflow-hidden shadow-card aspect-[4/3] bg-muted">
-              <img src={featured} alt="Featured post" width={1600} height={900} loading="lazy" className="h-full w-full object-cover" />
+              <img src={FEATURED_POST.img} alt={FEATURED_POST.title[lang]} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div>
-              <span className="eyebrow">{t("blog.featured")}</span>
-              <h2 className="mt-3 text-primary">{t("blog.featured.title")}</h2>
-              <p className="mt-5 text-lg text-muted-foreground leading-relaxed">{t("blog.featured.desc")}</p>
-              <div className="mt-6 flex items-center gap-4 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> Apr 18, 2026</span>
-                <span>·</span>
-                <span>{t("blog.featured.read")}</span>
+              <div className="flex items-center gap-2 text-xs">
+                <span className="px-3 py-1 rounded-full bg-secondary/10 text-secondary font-semibold uppercase tracking-wider">
+                  {t("blog.featured")}
+                </span>
+                <span className="text-muted-foreground flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5" /> {FEATURED_POST.date}
+                </span>
               </div>
+              <h2 className="mt-5 text-primary">{FEATURED_POST.title[lang]}</h2>
+              <p className="mt-5 text-lg text-muted-foreground leading-relaxed">{FEATURED_POST.excerpt[lang]}</p>
               <Button className="mt-8" size="lg">
                 {t("cta.read")} <ArrowRight />
               </Button>
@@ -63,104 +59,91 @@ export default function Blog() {
         </div>
       </section>
 
-      {/* MAIN GRID + SIDEBAR */}
-      <section className="section-pad bg-surface">
-        <div className="container-zs">
-          <div className="grid gap-12 lg:grid-cols-12">
-            {/* Posts */}
-            <div className="lg:col-span-8">
-              <div className="flex flex-wrap gap-2 mb-10">
-                {CATEGORIES.map((c) => (
-                  <button
-                    key={c}
-                    onClick={() => setFilter(c)}
-                    className={cn(
-                      "px-4 py-2 rounded-full text-sm font-semibold transition-all",
-                      filter === c
-                        ? "bg-primary text-primary-foreground shadow-cta"
-                        : "bg-card text-foreground/70 hover:bg-muted border border-border",
-                    )}
-                  >
-                    {c}
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid gap-6 sm:grid-cols-2">
-                {visible.map((p, i) => (
-                  <article key={i} className="group card-zs p-0 overflow-hidden flex flex-col">
-                    <div className="aspect-[16/10] overflow-hidden bg-muted">
-                      <img src={p.img} alt={p.title} width={1200} height={750} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    </div>
-                    <div className="p-6 flex flex-col flex-1">
-                      <div className="flex items-center gap-3 text-xs">
-                        <span className="font-semibold uppercase tracking-wider text-secondary">{p.category}</span>
-                        <span className="text-muted-foreground">·</span>
-                        <span className="text-muted-foreground">{p.date}</span>
-                      </div>
-                      <h3 className="mt-3 text-lg text-primary leading-snug">{p.title}</h3>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{p.excerpt}</p>
-                      <a href="#" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:gap-2.5 transition-all">
-                        {t("cta.readMore")} <ArrowRight className="h-4 w-4" />
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            {/* Sidebar */}
-            <aside className="lg:col-span-4 space-y-8">
-              <div className="card-zs">
-                <h3 className="text-lg text-primary mb-4">{t("blog.search")}</h3>
-                <div className="relative">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <input
-                    type="search"
-                    placeholder={t("blog.searchPlaceholder")}
-                    className="w-full h-11 pl-10 pr-4 rounded-full bg-surface border border-border focus:outline-none focus:border-primary text-sm"
-                  />
-                </div>
-              </div>
-
-              <div className="card-zs">
-                <h3 className="text-lg text-primary mb-4">{t("blog.categories")}</h3>
-                <ul className="space-y-2">
-                  {CATEGORIES.filter((c) => c !== "All").map((c) => (
-                    <li key={c}>
-                      <button onClick={() => setFilter(c)} className="w-full text-left flex justify-between items-center py-2 text-sm text-foreground/80 hover:text-secondary transition-colors">
-                        <span>{c}</span>
-                        <span className="text-xs text-muted-foreground">{POSTS.filter(p => p.category === c).length}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="card-zs">
-                <h3 className="text-lg text-primary mb-4">{t("blog.recent")}</h3>
-                <ul className="space-y-4">
-                  {SIDEBAR_RECENT.map((p, i) => (
-                    <li key={i} className="flex gap-3">
-                      <img src={p.img} alt="" width={80} height={80} loading="lazy" className="h-16 w-16 rounded-lg object-cover shrink-0" />
-                      <div>
-                        <p className="text-sm font-semibold text-primary leading-snug line-clamp-2">{p.title}</p>
-                        <p className="text-xs text-muted-foreground mt-1">{p.date}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
+      {/* TOOLBAR */}
+      <section className="bg-surface border-y border-border">
+        <div className="container-zs py-6 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((c) => (
+              <button
+                key={c}
+                onClick={() => setFilter(c)}
+                className={cn(
+                  "px-4 py-2 rounded-full text-sm font-semibold transition-all",
+                  filter === c
+                    ? "bg-primary text-primary-foreground shadow-cta"
+                    : "bg-card text-foreground/70 hover:bg-muted border border-border",
+                )}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+          <div className="relative md:w-80">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("blog.searchPlaceholder")}
+              className="w-full h-11 pl-11 pr-4 rounded-full bg-background border border-border focus:outline-none focus:border-primary text-sm"
+            />
           </div>
         </div>
       </section>
 
-      <CtaBand
-        titleKey="blog.cta.title"
-        descriptionKey="blog.cta.desc"
-        primaryKey="cta.subscribe"
-      />
+      {/* NEWS SECTION */}
+      {news.length > 0 && (
+        <section className="section-pad">
+          <div className="container-zs">
+            <h2 className="text-primary mb-10">{t("blog.section.news")}</h2>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {news.map((p) => (
+                <PostCard key={p.slug} post={p} lang={lang} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ARTICLES SECTION */}
+      <section className={cn("section-pad", news.length > 0 && "bg-surface")}>
+        <div className="container-zs">
+          <h2 className="text-primary mb-10">{t("blog.section.articles")}</h2>
+          {articles.length === 0 ? (
+            <p className="text-center text-muted-foreground py-10">{t("blog.empty")}</p>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {articles.map((p) => (
+                <PostCard key={p.slug} post={p} lang={lang} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <CtaBand titleKey="blog.cta.title" descriptionKey="blog.cta.desc" primaryKey="cta.subscribe" />
     </>
+  );
+}
+
+function PostCard({ post, lang }: { post: (typeof POSTS)[number]; lang: "en" | "fr" }) {
+  return (
+    <article className="group card-zs p-0 overflow-hidden flex flex-col">
+      <div className="aspect-[16/10] overflow-hidden bg-muted">
+        <img src={post.img} alt={post.title[lang]} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+      </div>
+      <div className="p-6 flex flex-col flex-1">
+        <div className="flex items-center gap-3 text-xs">
+          <span className="font-semibold uppercase tracking-wider text-secondary">{post.category}</span>
+          <span className="text-muted-foreground">·</span>
+          <span className="text-muted-foreground">{post.date}</span>
+        </div>
+        <h3 className="mt-3 text-lg text-primary leading-snug">{post.title[lang]}</h3>
+        <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{post.excerpt[lang]}</p>
+        <a href="#" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:gap-2.5 transition-all">
+          {post.type === "news" ? "Read news" : "Read article"} <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+    </article>
   );
 }

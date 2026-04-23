@@ -1,7 +1,10 @@
-import { Target, Eye, Heart, Award, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Target, Eye, Heart, Award, ShieldCheck, Sparkles, Users, ArrowRight } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import SectionHeading from "@/components/sections/SectionHeading";
 import CtaBand from "@/components/sections/CtaBand";
+import ProcessSection from "@/components/sections/ProcessSection";
+import { Button } from "@/components/ui/button";
 import { useLang } from "@/i18n/LanguageProvider";
 
 const PILLARS = [
@@ -10,18 +13,11 @@ const PILLARS = [
   { icon: Heart, t: "about.values.title", d: "about.values.desc" },
 ];
 
-const APPROACH = [
-  { step: "01", t: "about.approach.s1", d: "about.approach.s1d" },
-  { step: "02", t: "about.approach.s2", d: "about.approach.s2d" },
-  { step: "03", t: "about.approach.s3", d: "about.approach.s3d" },
-  { step: "04", t: "about.approach.s4", d: "about.approach.s4d" },
-];
-
 const ACHIEVEMENTS = [
-  { icon: Award, key: "about.ach.aws" },
-  { icon: ShieldCheck, key: "about.ach.iso" },
-  { icon: Sparkles, key: "about.ach.clutch" },
-  { icon: Users, key: "about.ach.clients" },
+  { icon: Award, key: "AWS Advanced Partner" },
+  { icon: ShieldCheck, key: "ISO 27001 Aligned" },
+  { icon: Sparkles, key: "Top 1% on Clutch" },
+  { icon: Users, key: "120+ Happy Clients" },
 ];
 
 export default function About() {
@@ -44,6 +40,14 @@ export default function About() {
                 eyebrowKey="about.story.eyebrow"
                 titleKey="about.story.title"
               />
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild size="lg">
+                  <Link to="/contact">{t("cta.engineer")} <ArrowRight /></Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link to="/contact">{t("cta.hire")}</Link>
+                </Button>
+              </div>
             </div>
             <div className="lg:col-span-7 space-y-5 text-lg text-muted-foreground leading-relaxed">
               <p>{t("about.story.p1")}</p>
@@ -57,10 +61,7 @@ export default function About() {
       {/* MISSION VISION VALUES */}
       <section className="section-pad bg-surface">
         <div className="container-zs">
-          <SectionHeading
-            eyebrowKey="about.mvv.eyebrow"
-            titleKey="about.mvv.title"
-          />
+          <SectionHeading eyebrowKey="about.mvv.eyebrow" titleKey="about.mvv.title" />
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {PILLARS.map((p) => (
               <div key={p.t} className="card-zs flex flex-col">
@@ -75,40 +76,19 @@ export default function About() {
         </div>
       </section>
 
-      {/* APPROACH */}
-      <section className="section-pad">
-        <div className="container-zs">
-          <SectionHeading
-            eyebrowKey="about.approach.eyebrow"
-            titleKey="about.approach.title"
-            descriptionKey="about.approach.desc"
-          />
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {APPROACH.map((a) => (
-              <div key={a.step} className="card-zs">
-                <div className="text-5xl font-black text-gradient">{a.step}</div>
-                <h3 className="mt-4 text-xl text-primary">{t(a.t)}</h3>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{t(a.d)}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* APPROACH = OUR PROCESS */}
+      <ProcessSection variant="default" />
 
       {/* ACHIEVEMENTS */}
       <section className="section-pad bg-surface">
         <div className="container-zs">
-          <SectionHeading
-            eyebrowKey="about.ach.eyebrow"
-            titleKey="about.ach.title"
-          />
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {ACHIEVEMENTS.map((a) => (
               <div key={a.key} className="card-zs flex flex-col items-center text-center py-10">
                 <div className="icon-tile mb-4">
                   <a.icon className="h-6 w-6" />
                 </div>
-                <p className="font-semibold text-primary">{t(a.key)}</p>
+                <p className="font-semibold text-primary">{a.key}</p>
               </div>
             ))}
           </div>
