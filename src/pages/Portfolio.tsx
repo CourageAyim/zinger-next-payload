@@ -1,12 +1,14 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, MessageCircle, Search } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import CtaBand from "@/components/sections/CtaBand";
+import StatsStrip from "@/components/sections/StatsStrip";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
 import { PROJECTS } from "@/data/projects";
+import { WHATSAPP_URL } from "@/lib/contact";
 
 const FILTERS = ["All", "Fintech", "Healthcare", "E-commerce", "SaaS"] as const;
 
@@ -40,7 +42,9 @@ export default function Portfolio() {
         eyebrowKey="port.hero.eyebrow"
         titleKey="port.hero.title"
         descriptionKey="port.hero.desc"
-      />
+      >
+        <StatsStrip />
+      </PageHero>
 
       <section className="section-pad">
         <div className="container-zs">
@@ -138,7 +142,9 @@ export default function Portfolio() {
 
           <div className="mt-14 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
-              <Link to="/contact">{t("cta.engineer")} <ArrowRight /></Link>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="h-4 w-4" /> {t("cta.engineer")}
+              </a>
             </Button>
             <Button asChild size="lg" variant="outline">
               <Link to="/contact">{t("cta.hire")}</Link>

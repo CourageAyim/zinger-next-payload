@@ -48,7 +48,9 @@ export default function Services() {
                     </Link>
                   </Button>
                   <Button asChild size="lg" variant="outline">
-                    <Link to="/contact">{t("cta.engineer")}</Link>
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                      <MessageCircle className="h-4 w-4" /> {t("cta.engineer")}
+                    </a>
                   </Button>
                 </div>
               </div>
