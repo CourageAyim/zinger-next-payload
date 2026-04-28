@@ -1,14 +1,16 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Calendar, Code2, Cloud, Layers, Shield, Rocket, Users, Star, CheckCircle2, TestTube2 } from "lucide-react";
+import { ArrowRight, Calendar, Code2, Cloud, Layers, Shield, Rocket, Users, Star, CheckCircle2, TestTube2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CtaBand from "@/components/sections/CtaBand";
 import SectionHeading from "@/components/sections/SectionHeading";
 import TrustStrip from "@/components/sections/TrustStrip";
 import HeroSlider from "@/components/sections/HeroSlider";
 import ProcessSection from "@/components/sections/ProcessSection";
+import StatsStrip from "@/components/sections/StatsStrip";
 import { useLang } from "@/i18n/LanguageProvider";
 import { PROJECTS } from "@/data/projects";
 import { POSTS, FEATURED_POST } from "@/data/posts";
+import { WHATSAPP_URL } from "@/lib/contact";
 import team1 from "@/assets/hero-team-1.jpg";
 import team2 from "@/assets/hero-team-2.jpg";
 import team3 from "@/assets/hero-team-3.jpg";
@@ -75,28 +77,18 @@ export default function Index() {
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button asChild size="lg">
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" /> {t("cta.engineer")}
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline-light">
                   <Link to="/portfolio">
                     {t("cta.exploreWork")} <ArrowRight />
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline-light">
-                  <Link to="/services">{t("cta.viewServices")}</Link>
-                </Button>
               </div>
 
-              <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-xl">
-                {[
-                  { k: "120+", v: t("home.stats.projects") },
-                  { k: "98%", v: t("home.stats.retention") },
-                  { k: "12", v: t("home.stats.experience") },
-                  { k: "8", v: t("home.stats.industries") },
-                ].map((s) => (
-                  <div key={s.v}>
-                    <div className="text-2xl md:text-3xl font-bold text-white">{s.k}</div>
-                    <div className="text-xs text-white/55 mt-1 leading-snug">{s.v}</div>
-                  </div>
-                ))}
-              </div>
+              <StatsStrip className="mt-12" />
             </div>
 
             <div className="lg:col-span-6 animate-fade-in">
@@ -243,7 +235,7 @@ export default function Index() {
           />
           <div className="mt-16 grid gap-6 lg:grid-cols-12">
             {/* Featured news */}
-            <Link to="/blog" className="lg:col-span-6 group card-zs p-0 overflow-hidden block">
+            <Link to={`/blog/${featured.slug}`} className="lg:col-span-6 group card-zs p-0 overflow-hidden block">
               <div className="aspect-[16/10] overflow-hidden bg-muted">
                 <img src={featured.img} alt={featured.title[lang]} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
@@ -264,7 +256,7 @@ export default function Index() {
             {/* Articles list */}
             <div className="lg:col-span-6 flex flex-col gap-6">
               {articles.map((a) => (
-                <Link key={a.slug} to="/blog" className="group card-zs flex gap-5 items-center hover:translate-y-0">
+                <Link key={a.slug} to={`/blog/${a.slug}`} className="group card-zs flex gap-5 items-center hover:translate-y-0">
                   <img src={a.img} alt={a.title[lang]} loading="lazy" className="h-24 w-24 sm:h-28 sm:w-28 rounded-xl object-cover shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 text-xs">

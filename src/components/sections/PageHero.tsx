@@ -1,12 +1,14 @@
+import { ReactNode } from "react";
 import { useLang } from "@/i18n/LanguageProvider";
 
 interface Props {
   eyebrowKey?: string;
   titleKey: string;
   descriptionKey?: string;
+  children?: ReactNode;
 }
 
-export default function PageHero({ eyebrowKey, titleKey, descriptionKey }: Props) {
+export default function PageHero({ eyebrowKey, titleKey, descriptionKey, children }: Props) {
   const { t } = useLang();
   return (
     <section className="relative overflow-hidden bg-gradient-hero text-white">
@@ -15,10 +17,10 @@ export default function PageHero({ eyebrowKey, titleKey, descriptionKey }: Props
       <div className="absolute -left-24 top-0 h-96 w-96 rounded-full bg-secondary/30 blur-3xl" />
 
       <div className="container-zs relative py-24 md:py-32">
-        <div className="max-w-3xl">
+        <div className="max-w-3xl animate-fade-in">
           {eyebrowKey && (
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan animate-pulse" />
               {t(eyebrowKey)}
             </span>
           )}
@@ -29,6 +31,7 @@ export default function PageHero({ eyebrowKey, titleKey, descriptionKey }: Props
             </p>
           )}
         </div>
+        {children && <div className="relative mt-12 max-w-4xl">{children}</div>}
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
+import { WHATSAPP_URL } from "@/lib/contact";
 import { Button } from "@/components/ui/button";
 import CtaBand from "@/components/sections/CtaBand";
 import { useLang } from "@/i18n/LanguageProvider";
@@ -46,7 +47,9 @@ export default function ServiceDetail() {
               <p className="mt-5 text-lg md:text-xl text-white/75 leading-relaxed max-w-2xl">{c.tagline[lang]}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg">
-                  <Link to="/contact">{t("cta.engineer")} <ArrowRight /></Link>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" /> {t("cta.engineer")}
+                  </a>
                 </Button>
                 <Button asChild size="lg" variant="outline-light">
                   <Link to="/contact">{t("cta.hire")}</Link>

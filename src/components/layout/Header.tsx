@@ -1,12 +1,13 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { SERVICES } from "@/data/services";
+import { WHATSAPP_URL } from "@/lib/contact";
 import logoMark from "@/assets/zinger-mark-dark.jpeg";
 
 export default function Header() {
@@ -87,26 +88,21 @@ export default function Header() {
 
                 {servicesOpen && (
                   <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
-                    <div className="w-80 bg-background border border-border rounded-2xl shadow-lg overflow-hidden">
+                    <div className="w-64 bg-background border border-border rounded-2xl shadow-lg overflow-hidden animate-fade-in">
                       <div className="p-2">
                         {SERVICES.map((s) => (
                           <Link
                             key={s.slug}
                             to={`/services/${s.slug}`}
-                            className="block px-4 py-3 rounded-xl hover:bg-muted transition-colors"
+                            className="block px-4 py-2.5 rounded-lg text-sm font-medium text-foreground/80 hover:bg-muted hover:text-primary transition-colors"
                           >
-                            <div className="text-sm font-semibold text-primary">
-                              {t(s.titleKey)}
-                            </div>
-                            <div className="mt-0.5 text-xs text-muted-foreground line-clamp-1">
-                              {t(s.descKey)}
-                            </div>
+                            {t(s.titleKey)}
                           </Link>
                         ))}
                       </div>
                       <Link
                         to="/services"
-                        className="block px-6 py-3 text-sm font-semibold text-secondary border-t border-border bg-surface hover:bg-muted transition-colors"
+                        className="block px-5 py-2.5 text-sm font-semibold text-secondary border-t border-border bg-surface hover:bg-muted transition-colors"
                       >
                         {t("cta.browseServices")} →
                       </Link>
@@ -136,7 +132,9 @@ export default function Header() {
           <ThemeToggle />
           <LanguageSwitcher />
           <Button asChild size="sm">
-            <Link to="/contact">{t("cta.engineer")}</Link>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="h-4 w-4" /> {t("cta.engineer")}
+            </a>
           </Button>
         </div>
 
@@ -207,7 +205,9 @@ export default function Header() {
               ),
             )}
             <Button asChild className="mt-3">
-              <Link to="/contact">{t("cta.engineer")}</Link>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="h-4 w-4" /> {t("cta.engineer")}
+              </a>
             </Button>
           </div>
         </div>

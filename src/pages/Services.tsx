@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import CtaBand from "@/components/sections/CtaBand";
 import TrustStrip from "@/components/sections/TrustStrip";
+import StatsStrip from "@/components/sections/StatsStrip";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/i18n/LanguageProvider";
 import { SERVICES } from "@/data/services";
+import { WHATSAPP_URL } from "@/lib/contact";
 
 export default function Services() {
   const { t } = useLang();
@@ -15,7 +17,9 @@ export default function Services() {
         eyebrowKey="services.hero.eyebrow"
         titleKey="services.hero.title"
         descriptionKey="services.hero.desc"
-      />
+      >
+        <StatsStrip />
+      </PageHero>
 
       <TrustStrip bg="surface" />
 
@@ -44,7 +48,9 @@ export default function Services() {
                     </Link>
                   </Button>
                   <Button asChild size="lg" variant="outline">
-                    <Link to="/contact">{t("cta.engineer")}</Link>
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                      <MessageCircle className="h-4 w-4" /> {t("cta.engineer")}
+                    </a>
                   </Button>
                 </div>
               </div>

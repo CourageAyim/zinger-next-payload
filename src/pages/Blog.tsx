@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, Search } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import CtaBand from "@/components/sections/CtaBand";
@@ -51,8 +52,10 @@ export default function Blog() {
               </div>
               <h2 className="mt-5 text-primary">{FEATURED_POST.title[lang]}</h2>
               <p className="mt-5 text-lg text-muted-foreground leading-relaxed">{FEATURED_POST.excerpt[lang]}</p>
-              <Button className="mt-8" size="lg">
-                {t("cta.read")} <ArrowRight />
+              <Button asChild className="mt-8" size="lg">
+                <Link to={`/blog/${FEATURED_POST.slug}`}>
+                  {t("cta.read")} <ArrowRight />
+                </Link>
               </Button>
             </div>
           </article>
@@ -128,7 +131,7 @@ export default function Blog() {
 
 function PostCard({ post, lang }: { post: (typeof POSTS)[number]; lang: "en" | "fr" }) {
   return (
-    <article className="group card-zs p-0 overflow-hidden flex flex-col">
+    <Link to={`/blog/${post.slug}`} className="group card-zs p-0 overflow-hidden flex flex-col block">
       <div className="aspect-[16/10] overflow-hidden bg-muted">
         <img src={post.img} alt={post.title[lang]} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
       </div>
@@ -138,12 +141,12 @@ function PostCard({ post, lang }: { post: (typeof POSTS)[number]; lang: "en" | "
           <span className="text-muted-foreground">·</span>
           <span className="text-muted-foreground">{post.date}</span>
         </div>
-        <h3 className="mt-3 text-lg text-primary leading-snug">{post.title[lang]}</h3>
+        <h3 className="mt-3 text-lg text-primary leading-snug group-hover:text-secondary transition-colors">{post.title[lang]}</h3>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{post.excerpt[lang]}</p>
-        <a href="#" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:gap-2.5 transition-all">
+        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary group-hover:gap-2.5 transition-all">
           {post.type === "news" ? "Read news" : "Read article"} <ArrowRight className="h-4 w-4" />
-        </a>
+        </span>
       </div>
-    </article>
+    </Link>
   );
 }

@@ -6,11 +6,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useLang } from "@/i18n/LanguageProvider";
 
-const EMAIL = "hello@zingersystems.com";
-const PHONE_DISPLAY = "+1 (555) 010-2024";
-const PHONE_HREF = "+15550102024";
-const WHATSAPP_NUMBER = "15550102024";
-const WHATSAPP_DISPLAY = "+1 (555) 010-2024";
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
 
 export default function Contact() {
   const [sending, setSending] = useState(false);
@@ -33,7 +29,7 @@ export default function Contact() {
       icon: MessageCircle,
       label: t("contact.info.whatsapp"),
       value: WHATSAPP_DISPLAY,
-      href: `https://wa.me/${WHATSAPP_NUMBER}`,
+      href: WHATSAPP_URL,
       external: true,
     },
     {
@@ -71,11 +67,13 @@ export default function Contact() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button asChild>
-              <a href={`tel:${PHONE_HREF}`}>{t("cta.engineer")} <ArrowRight /></a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="h-4 w-4" /> {t("cta.engineer")}
+              </a>
             </Button>
             <Button asChild variant="outline">
-              <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="h-4 w-4" /> {t("cta.whatsapp")}
+              <a href={`tel:${PHONE_HREF}`}>
+                <Phone className="h-4 w-4" /> {t("cta.call")}
               </a>
             </Button>
             <Button asChild variant="outline">
