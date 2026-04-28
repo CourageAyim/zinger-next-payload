@@ -31,7 +31,13 @@ export const translations: Record<Locale, Dict> = {
     "cta.sending": "Sending...",
     "cta.more": "More about us",
     "cta.browseServices": "Browse Services",
-    "cta.whatsapp": "WhatsApp us",
+    "cta.whatsapp": "Chat on WhatsApp",
+    "cta.call": "Call us now",
+
+    // STATS
+    "stats.projects": "Projects delivered",
+    "stats.years": "Years of experience",
+    "stats.countries": "Countries served",
 
     // HOME
     "home.hero.badge": "Software · DevOps · Digital Solutions",
@@ -198,6 +204,12 @@ export const translations: Record<Locale, Dict> = {
     "blog.cta.title": "Want updates in your inbox?",
     "blog.cta.desc": "Occasional, high-signal news and articles. No fluff, no spam.",
     "blog.empty": "Nothing here yet — try another category.",
+    "blog.detail.back": "Back to news & articles",
+    "blog.detail.related": "You might also like",
+    "blog.detail.share": "Share this post",
+    "blog.detail.minRead": "min read",
+    "blog.detail.cta.title": "Got a project in mind?",
+    "blog.detail.cta.desc": "Tell us what you're building. We'll come back with a clear plan within two business days.",
 
     // CONTACT
     "contact.hero.eyebrow": "Contact",
@@ -263,7 +275,13 @@ export const translations: Record<Locale, Dict> = {
     "cta.sending": "Envoi en cours...",
     "cta.more": "En savoir plus sur nous",
     "cta.browseServices": "Voir les services",
-    "cta.whatsapp": "Nous écrire sur WhatsApp",
+    "cta.whatsapp": "Discuter sur WhatsApp",
+    "cta.call": "Appeler maintenant",
+
+    // STATS
+    "stats.projects": "Projets livrés",
+    "stats.years": "Années d'expérience",
+    "stats.countries": "Pays servis",
 
     // HOME
     "home.hero.badge": "Logiciels · DevOps · Solutions Numériques",
@@ -430,6 +448,12 @@ export const translations: Record<Locale, Dict> = {
     "blog.cta.title": "Recevez les actualités dans votre boîte mail ?",
     "blog.cta.desc": "Des actualités et articles à forte valeur, occasionnellement. Pas de fluff, pas de spam.",
     "blog.empty": "Rien ici pour l'instant — essayez une autre catégorie.",
+    "blog.detail.back": "Retour aux actualités & articles",
+    "blog.detail.related": "Vous pourriez aussi aimer",
+    "blog.detail.share": "Partager",
+    "blog.detail.minRead": "min de lecture",
+    "blog.detail.cta.title": "Un projet en tête ?",
+    "blog.detail.cta.desc": "Parlez-nous de votre projet. Nous revenons avec un plan clair sous deux jours ouvrés.",
 
     // CONTACT
     "contact.hero.eyebrow": "Contact",
