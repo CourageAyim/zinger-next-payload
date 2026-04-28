@@ -32,12 +32,12 @@ export default function Header() {
   const { t } = useLang();
 
   const NAV = [
-    { to: "/", label: t("nav.home") },
-    { to: "/about", label: t("nav.about") },
-    { to: "/services", label: t("nav.services"), hasMenu: true },
-    { to: "/portfolio", label: t("nav.portfolio") },
-    { to: "/blog", label: t("nav.blog") },
-    { to: "/contact", label: t("nav.contact") },
+    { to: "/", label: t("nav.home"), icon: Home },
+    { to: "/about", label: t("nav.about"), icon: Info },
+    { to: "/services", label: t("nav.services"), icon: Wrench, hasMenu: true },
+    { to: "/portfolio", label: t("nav.portfolio"), icon: FolderKanban },
+    { to: "/blog", label: t("nav.blog"), icon: Newspaper },
+    { to: "/contact", label: t("nav.contact"), icon: Send },
   ];
 
   useEffect(() => {
@@ -51,6 +51,17 @@ export default function Header() {
     setOpen(false);
     setServicesOpen(false);
   }, [location.pathname]);
+
+  // Lock body scroll while mobile menu is open
+  useEffect(() => {
+    if (open) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [open]);
 
   return (
     <header
