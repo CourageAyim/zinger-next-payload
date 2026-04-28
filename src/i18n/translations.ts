@@ -41,9 +41,9 @@ export const translations: Record<Locale, Dict> = {
 
     // HOME
     "home.hero.badge": "Software · DevOps · Digital Solutions",
-    "home.hero.title1": "Engineering teams that",
-    "home.hero.title2": "ship real products.",
-    "home.hero.desc": "We design, build, and operate the systems that move ambitious companies forward — backed by senior engineers and a proven delivery process.",
+    "home.hero.title1": "We build software that",
+    "home.hero.title2": "actually ships.",
+    "home.hero.desc": "Senior engineers. Clear process. Real results. We design, build, and run the systems that move your business forward.",
     "home.stats.projects": "Projects shipped",
     "home.stats.retention": "Client retention",
     "home.stats.experience": "Avg experience (yrs)",
@@ -285,9 +285,9 @@ export const translations: Record<Locale, Dict> = {
 
     // HOME
     "home.hero.badge": "Logiciels · DevOps · Solutions Numériques",
-    "home.hero.title1": "Une équipe d'ingénierie qui",
-    "home.hero.title2": "livre des produits réels.",
-    "home.hero.desc": "Nous concevons, construisons et opérons les systèmes qui font avancer les entreprises ambitieuses — portés par des ingénieurs seniors et un processus éprouvé.",
+    "home.hero.title1": "Nous construisons des logiciels",
+    "home.hero.title2": "qui livrent vraiment.",
+    "home.hero.desc": "Ingénieurs seniors. Processus clair. Résultats réels. Nous concevons, construisons et opérons les systèmes qui font avancer votre entreprise.",
     "home.stats.projects": "Projets livrés",
     "home.stats.retention": "Fidélité client",
     "home.stats.experience": "Expérience moy. (ans)",
