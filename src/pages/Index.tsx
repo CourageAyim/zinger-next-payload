@@ -235,7 +235,7 @@ export default function Index() {
           />
           <div className="mt-16 grid gap-6 lg:grid-cols-12">
             {/* Featured news */}
-            <Link to="/blog" className="lg:col-span-6 group card-zs p-0 overflow-hidden block">
+            <Link to={`/blog/${featured.slug}`} className="lg:col-span-6 group card-zs p-0 overflow-hidden block">
               <div className="aspect-[16/10] overflow-hidden bg-muted">
                 <img src={featured.img} alt={featured.title[lang]} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
@@ -256,7 +256,7 @@ export default function Index() {
             {/* Articles list */}
             <div className="lg:col-span-6 flex flex-col gap-6">
               {articles.map((a) => (
-                <Link key={a.slug} to="/blog" className="group card-zs flex gap-5 items-center hover:translate-y-0">
+                <Link key={a.slug} to={`/blog/${a.slug}`} className="group card-zs flex gap-5 items-center hover:translate-y-0">
                   <img src={a.img} alt={a.title[lang]} loading="lazy" className="h-24 w-24 sm:h-28 sm:w-28 rounded-xl object-cover shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 text-xs">
