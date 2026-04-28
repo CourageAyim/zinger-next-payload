@@ -13,6 +13,7 @@ import ServiceDetail from "./pages/ServiceDetail.tsx";
 import Portfolio from "./pages/Portfolio.tsx";
 import ProjectDetail from "./pages/ProjectDetail.tsx";
 import Blog from "./pages/Blog.tsx";
+import PostDetail from "./pages/PostDetail.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -35,6 +36,7 @@ const App = () => (
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/portfolio/:slug" element={<ProjectDetail />} />
                 <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/:slug" element={<PostDetail />} />
                 <Route path="/contact" element={<Contact />} />
               </Route>
               <Route path="*" element={<NotFound />} />

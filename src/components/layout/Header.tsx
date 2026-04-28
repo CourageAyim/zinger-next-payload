@@ -87,26 +87,21 @@ export default function Header() {
 
                 {servicesOpen && (
                   <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
-                    <div className="w-80 bg-background border border-border rounded-2xl shadow-lg overflow-hidden">
+                    <div className="w-64 bg-background border border-border rounded-2xl shadow-lg overflow-hidden animate-fade-in">
                       <div className="p-2">
                         {SERVICES.map((s) => (
                           <Link
                             key={s.slug}
                             to={`/services/${s.slug}`}
-                            className="block px-4 py-3 rounded-xl hover:bg-muted transition-colors"
+                            className="block px-4 py-2.5 rounded-lg text-sm font-medium text-foreground/80 hover:bg-muted hover:text-primary transition-colors"
                           >
-                            <div className="text-sm font-semibold text-primary">
-                              {t(s.titleKey)}
-                            </div>
-                            <div className="mt-0.5 text-xs text-muted-foreground line-clamp-1">
-                              {t(s.descKey)}
-                            </div>
+                            {t(s.titleKey)}
                           </Link>
                         ))}
                       </div>
                       <Link
                         to="/services"
-                        className="block px-6 py-3 text-sm font-semibold text-secondary border-t border-border bg-surface hover:bg-muted transition-colors"
+                        className="block px-5 py-2.5 text-sm font-semibold text-secondary border-t border-border bg-surface hover:bg-muted transition-colors"
                       >
                         {t("cta.browseServices")} →
                       </Link>
