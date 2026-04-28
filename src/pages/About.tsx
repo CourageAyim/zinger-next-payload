@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Target, Eye, Heart, Award, ShieldCheck, Sparkles, Users, ArrowRight } from "lucide-react";
+import { Target, Eye, Heart, Award, ShieldCheck, Sparkles, Users, ArrowRight, MessageCircle } from "lucide-react";
+import { WHATSAPP_URL } from "@/lib/contact";
 import PageHero from "@/components/sections/PageHero";
 import SectionHeading from "@/components/sections/SectionHeading";
 import CtaBand from "@/components/sections/CtaBand";
@@ -42,7 +43,9 @@ export default function About() {
               />
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg">
-                  <Link to="/contact">{t("cta.engineer")} <ArrowRight /></Link>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" /> {t("cta.engineer")}
+                  </a>
                 </Button>
                 <Button asChild size="lg" variant="outline">
                   <Link to="/contact">{t("cta.hire")}</Link>
