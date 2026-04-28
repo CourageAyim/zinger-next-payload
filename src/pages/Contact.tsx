@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useLang } from "@/i18n/LanguageProvider";
 
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
 
 export default function Contact() {
   const [sending, setSending] = useState(false);
