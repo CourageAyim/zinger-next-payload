@@ -1,13 +1,27 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { ChevronDown, Menu, X, MessageCircle } from "lucide-react";
+import {
+  ChevronDown,
+  Menu,
+  X,
+  MessageCircle,
+  Phone,
+  Mail,
+  ArrowRight,
+  Home,
+  Info,
+  Wrench,
+  FolderKanban,
+  Newspaper,
+  Send,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { SERVICES } from "@/data/services";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { WHATSAPP_URL, PHONE_URL, EMAIL_URL, PHONE_DISPLAY, EMAIL } from "@/lib/contact";
 import logoMark from "@/assets/zinger-mark-dark.jpeg";
 
 export default function Header() {
