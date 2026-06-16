@@ -7,6 +7,7 @@ import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { WHATSAPP_URL } from "@/lib/contact";
+import { SERVICES } from "@/data/services";
 import logoMark from "@/assets/zinger-mark-dark.jpeg";
 
 export default function Header() {
@@ -17,7 +18,7 @@ export default function Header() {
   const NAV = [
     { to: "/", label: t("nav.home") },
     { to: "/about", label: t("nav.about") },
-    { to: "/services", label: t("nav.services") },
+    { to: "/services", label: t("nav.services"), hasSubmenu: true },
     { to: "/portfolio", label: t("nav.portfolio") },
     { to: "/blog", label: t("nav.blog") },
     { to: "/contact", label: t("nav.contact") },
@@ -45,21 +46,54 @@ export default function Header() {
 
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-1">
-          {NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-              className={({ isActive }) =>
-                cn(
-                  "px-3 py-2 text-sm font-medium transition-colors",
-                  isActive ? "text-primary" : "text-foreground/70 hover:text-primary",
-                )
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+          {NAV.map((item) =>
+            item.hasSubmenu ? (
+              <div key={item.to} className="relative group">
+                <NavLink
+                  to={item.to}
+                  end={false}
+                  className={({ isActive }) =>
+                    cn(
+                      "px-3 py-2 text-sm font-medium transition-colors inline-flex items-center",
+                      isActive ? "text-primary" : "text-foreground/70 hover:text-primary",
+                    )
+                  }
+                >
+                  {item.label}
+                </NavLink>
+                <div className="absolute top-full left-0 hidden group-hover:block bg-background border border-border rounded-md shadow-lg py-2 min-w-[260px] z-50">
+                  {SERVICES.map((svc) => (
+                    <Link
+                      key={svc.slug}
+                      to={`/services/${svc.slug}`}
+                      className={cn(
+                        "block px-4 py-2 text-sm transition-colors",
+                        location.pathname === `/services/${svc.slug}`
+                          ? "text-primary"
+                          : "text-foreground/80 hover:text-primary hover:bg-muted",
+                      )}
+                    >
+                      {t(svc.titleKey)}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) =>
+                  cn(
+                    "px-3 py-2 text-sm font-medium transition-colors",
+                    isActive ? "text-primary" : "text-foreground/70 hover:text-primary",
+                  )
+                }
+              >
+                {item.label}
+              </NavLink>
+            ),
+          )}
         </nav>
 
         <div className="hidden lg:flex items-center gap-3">
@@ -83,31 +117,46 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Mobile menu — simple stacked list */}
+      {/* Mobile menu — simple stacked list with submenu */}
       {open && (
         <div className="lg:hidden border-t border-border bg-background">
           <div className="container-zs py-4 flex flex-col">
             {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === "/"}
-                className={({ isActive }) =>
-                  cn(
-                    "py-3 text-base font-medium border-b border-border/60",
-                    isActive ? "text-primary" : "text-foreground/80",
-                  )
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-            <div className="flex items-center justify-between pt-4">
-              <div className="flex items-center gap-2">
-                <ThemeToggle />
-                <LanguageSwitcher />
+              <div key={item.to}>
+                <NavLink
+                  to={item.to}
+                  end={item.to === "/"}
+                  className={({ isActive }) =>
+                    cn(
+                      "block py-3 text-base font-medium border-b border-border/60",
+                      isActive ? "text-primary" : "text-foreground/80",
+                    )
+                  }
+                >
+                  {item.label}
+                </NavLink>
+                {item.hasSubmenu && (
+                  <div className="flex flex-col border-b border-border/60">
+                    {SERVICES.map((svc) => (
+                      <Link
+                        key={svc.slug}
+                        to={`/services/${svc.slug}`}
+                        className={cn(
+                          "py-2 pl-4 text-sm transition-colors",
+                          location.pathname === `/services/${svc.slug}`
+                            ? "text-primary"
+                            : "text-foreground/70 hover:text-primary",
+                        )}
+                      >
+                        {t(svc.titleKey)}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
-              <Button asChild size="sm">
+            ))}
+            <div className="pt-4">
+              <Button asChild size="sm" className="w-full">
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   {t("cta.engineer")}
                 </a>
