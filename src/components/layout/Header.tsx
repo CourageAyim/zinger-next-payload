@@ -30,7 +30,17 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-background border-b border-border">
-      <div className="container-zs flex h-20 items-center justify-between gap-4">
+      {/* Mobile / Tablet bar */}
+      <div className="container-zs flex lg:hidden h-20 items-center justify-between gap-4">
+        <button
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+
         <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="Zinger Systems — Home">
           <img
             src={logoMark}
@@ -44,8 +54,28 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <LanguageSwitcher />
+        </div>
+      </div>
+
+      {/* Desktop bar */}
+      <div className="container-zs hidden lg:flex h-20 items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="Zinger Systems — Home">
+          <img
+            src={logoMark}
+            alt="Zinger Systems"
+            width={44}
+            height={44}
+            className="h-10 w-10 md:h-11 md:w-11 rounded-full object-cover"
+          />
+          <span className="text-base md:text-lg font-bold tracking-tight text-primary">
+            Zinger Systems
+          </span>
+        </Link>
+
+        <nav className="flex items-center gap-1">
           {NAV.map((item) =>
             item.hasSubmenu ? (
               <div key={item.to} className="relative group">
@@ -96,25 +126,20 @@ export default function Header() {
           )}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="flex items-center gap-3">
           <ThemeToggle />
           <LanguageSwitcher />
+          foreground/70 hover:text-primary",
+                  )
+                }
+              >
+                {item.label}
           <Button asChild size="sm">
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               {t("cta.engineer")}
             </a>
           </Button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
 
       {/* Mobile menu — simple stacked list with submenu */}
