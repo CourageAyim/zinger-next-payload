@@ -129,11 +129,6 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <ThemeToggle />
           <LanguageSwitcher />
-          foreground/70 hover:text-primary",
-                  )
-                }
-              >
-                {item.label}
           <Button asChild size="sm">
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               {t("cta.engineer")}
