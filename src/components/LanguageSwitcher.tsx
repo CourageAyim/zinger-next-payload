@@ -1,4 +1,3 @@
-import { Globe } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
 
@@ -28,9 +27,6 @@ export default function LanguageSwitcher({ variant = "light", className }: Props
 
   return (
     <div className={cn(base, wrap, className)} role="group" aria-label="Language">
-      <span className={cn("pl-2.5 pr-1", isDark ? "text-white/60" : "text-foreground/50")}>
-        <Globe className="h-3.5 w-3.5" />
-      </span>
       {(["en", "fr"] as const).map((code) => (
         <button
           key={code}
