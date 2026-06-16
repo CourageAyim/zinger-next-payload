@@ -108,7 +108,7 @@ export default function Header() {
 
         {/* Mobile toggle */}
         <button
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border-panel border text-foreground"
+          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
