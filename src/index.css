@@ -135,7 +135,7 @@
 
 @layer components {
   .container-zs {
-    @apply mx-auto w-full max-w-7xl px-6 md:px-10;
+    @apply mx-auto w-full px-6 md:px-10 lg:px-16 xl:px-24;
   }
   .section-pad {
     @apply py-20 md:py-28 lg:py-32;
