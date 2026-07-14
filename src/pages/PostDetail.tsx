@@ -1,5 +1,5 @@
 import { Link, useParams, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, Clock, MessageCircle, Phone } from "lucide-react";
+import { ArrowLeft, Calendar, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/i18n/LanguageProvider";
 import { getPostBySlug, getRelatedPosts, type PostBodyBlock } from "@/data/posts";
