@@ -37,14 +37,8 @@ export default function PostDetail() {
 
           <div className="mt-6 max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 text-xs">
-              <span className="px-3 py-1 rounded-full bg-cyan/20 text-cyan font-semibold uppercase tracking-wider">
-                {post.category}
-              </span>
               <span className="text-white/70 inline-flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5" /> {post.date}
-              </span>
-              <span className="text-white/70 inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" /> {post.readMin} {t("blog.detail.minRead")}
               </span>
             </div>
             <h1 className="mt-5 text-white">{post.title[lang]}</h1>
