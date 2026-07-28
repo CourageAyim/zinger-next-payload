@@ -15,9 +15,11 @@ export interface PostBodyBlock {
   fr: string | string[];
 }
 
+import type { StaticImageData } from "next/image";
+
 export interface Post {
   slug: string;
-  img: string;
+  img: string | StaticImageData | { src: string } | Record<string, unknown>;
   type: PostType;
   category: PostCategory;
   title: { en: string; fr: string };

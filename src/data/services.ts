@@ -18,9 +18,11 @@ export interface ServiceContent {
   }[];
 }
 
+import type { StaticImageData } from "next/image";
+
 export interface Service {
   slug: string;
-  img: string;
+  img: string | StaticImageData;
   titleKey: string;
   descKey: string;
   benefits: string[];

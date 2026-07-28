@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { Briefcase, CalendarClock, Globe2 } from "lucide-react";
 import { cn } from "@/lib/utils";

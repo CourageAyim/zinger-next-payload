@@ -1,0 +1,17 @@
+{
+  "name": "zingersystems-payload",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "payload dev",
+    "start": "payload build && payload start",
+    "build": "payload build",
+    "seed": "node ./scripts/seed.js"
+  },
+  "dependencies": {
+    "payload": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

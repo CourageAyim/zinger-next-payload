@@ -1,4 +1,8 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,7 +16,7 @@ import logoMark from "@/assets/zinger-mark-dark.jpeg";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname() || "/";
   const { t } = useLang();
 
   const NAV = [
@@ -26,20 +30,18 @@ export default function Header() {
 
   useEffect(() => {
     setOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   const Logo = (
-    <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="Zinger Systems — Home">
-      <img
+    <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="Zinger Systems — Home">
+      <Image
         src={logoMark}
         alt="Zinger Systems"
         width={44}
         height={44}
         className="h-10 w-10 lg:h-11 lg:w-11 rounded-full object-cover"
       />
-      <span className="text-base lg:text-lg font-bold tracking-tight text-primary">
-        Zinger Systems
-      </span>
+      <span className="text-base lg:text-lg font-bold tracking-tight text-primary">Zinger Systems</span>
     </Link>
   );
 
@@ -70,33 +72,28 @@ export default function Header() {
         <nav className="flex items-center gap-1">
           {NAV.map((item) => (
             <div key={item.to} className="relative group">
-              <NavLink
-                to={item.to}
-                end={item.to === "/"}
-                className={({ isActive }) =>
-                  cn(
-                    "inline-flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                    isActive || (item.to === "/services" && location.pathname.startsWith("/services/"))
-                      ? "text-primary"
-                      : "text-foreground/75 hover:text-primary hover:bg-muted",
-                  )
-                }
+              <Link
+                href={item.to}
+                className={cn(
+                  "inline-flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                  pathname === item.to || (item.to === "/services" && pathname.startsWith("/services/"))
+                    ? "text-primary"
+                    : "text-foreground/75 hover:text-primary hover:bg-muted",
+                )}
               >
                 {item.label}
                 {item.hasSubmenu && <ChevronDown className="h-3.5 w-3.5" />}
-              </NavLink>
+              </Link>
               {item.hasSubmenu && (
                 <div className="absolute left-0 top-full pt-2 hidden group-hover:block">
                   <div className="min-w-[260px] rounded-lg border border-border bg-background shadow-lg py-2">
                     {SERVICES.map((svc) => (
                       <Link
                         key={svc.slug}
-                        to={`/services/${svc.slug}`}
+                        href={`/services/${svc.slug}`}
                         className={cn(
                           "block px-4 py-2 text-sm transition-colors",
-                          location.pathname === `/services/${svc.slug}`
-                            ? "text-primary bg-muted"
-                            : "text-foreground/75 hover:text-primary hover:bg-muted",
+                          pathname === `/services/${svc.slug}` ? "text-primary bg-muted" : "text-foreground/75 hover:text-primary hover:bg-muted",
                         )}
                       >
                         {t(svc.titleKey)}
@@ -125,29 +122,24 @@ export default function Header() {
           <div className="container-zs py-4 flex flex-col">
             {NAV.map((item) => (
               <div key={item.to}>
-                <NavLink
-                  to={item.to}
-                  end={item.to === "/"}
-                  className={({ isActive }) =>
-                    cn(
-                      "block py-3 text-base font-medium border-b border-border/60",
-                      isActive ? "text-primary" : "text-foreground/80 hover:text-primary",
-                    )
-                  }
+                <Link
+                  href={item.to}
+                  className={cn(
+                    "block py-3 text-base font-medium border-b border-border/60",
+                    pathname === item.to ? "text-primary" : "text-foreground/80 hover:text-primary",
+                  )}
                 >
                   {item.label}
-                </NavLink>
+                </Link>
                 {item.hasSubmenu && (
                   <div className="flex flex-col border-b border-border/60">
                     {SERVICES.map((svc) => (
                       <Link
                         key={svc.slug}
-                        to={`/services/${svc.slug}`}
+                        href={`/services/${svc.slug}`}
                         className={cn(
                           "py-2 pl-4 text-sm transition-colors",
-                          location.pathname === `/services/${svc.slug}`
-                            ? "text-primary"
-                            : "text-foreground/70 hover:text-primary",
+                          pathname === `/services/${svc.slug}` ? "text-primary" : "text-foreground/70 hover:text-primary",
                         )}
                       >
                         {t(svc.titleKey)}

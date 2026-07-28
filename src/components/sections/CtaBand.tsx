@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { ArrowRight, Calendar, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/i18n/LanguageProvider";
@@ -44,20 +46,20 @@ export default function CtaBand({
               <h2 className="text-white">{t(titleKey)}</h2>
               <p className="mt-5 text-lg text-white/75 max-w-2xl">{t(descriptionKey)}</p>
             </div>
-            <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+            <div className="lg:col-span-4 flex flex-col items-start gap-3 lg:items-end">
               <Button asChild size="lg">
                 {isExternal ? (
                   <a href={primaryHref} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="h-4 w-4" /> {t(primaryKey)}
                   </a>
                 ) : (
-                  <Link to={primaryHref}>
+                  <Link href={primaryHref}>
                     {t(primaryKey)} <ArrowRight />
                   </Link>
                 )}
               </Button>
               <Button asChild size="lg" variant="outline-light">
-                <Link to={secondaryTo}>
+                <Link href={secondaryTo}>
                   <Calendar className="h-4 w-4" /> {t(secondaryKey)}
                 </Link>
               </Button>

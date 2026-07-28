@@ -1,14 +1,14 @@
-import { Outlet } from "react-router-dom";
+"use client";
+
+import React from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 
-export default function SiteLayout() {
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
-      <main className="flex-1 pt-20">
-        <Outlet />
-      </main>
+      <main className="flex-1 pt-20">{children}</main>
       <Footer />
     </div>
   );

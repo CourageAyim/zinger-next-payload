@@ -25,9 +25,11 @@ export interface ProjectContent {
   metrics: ProjectMetric[];
 }
 
+import type { StaticImageData } from "next/image";
+
 export interface Project {
   slug: string;
-  img: string;
+  img: string | StaticImageData;
   title: string;
   category: "Fintech" | "Healthcare" | "E-commerce" | "SaaS";
   tags: string[];

@@ -1,3 +1,5 @@
+"use client";
+
 import { useLang } from "@/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
 

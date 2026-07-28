@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "nova-finance-dashboard",
+    "title": "Nova Finance Dashboard",
+    "img": null,
+    "imgFile": "portfolio-1.jpg",
+    "category": "Fintech",
+    "tags": [{ "tag": "SaaS" }, { "tag": "React" }, { "tag": "AWS" }],
+    "techStack": [{ "tech": "React" }, { "tech": "Node.js" }, { "tech": "AWS" }, { "tech": "PostgreSQL" }, { "tech": "Terraform" }],
+    "serviceSlugs": [{ "slug": "custom-software-development" }, { "slug": "devops-automation" }, { "slug": "cloud-infrastructure" }],
+    "tagline": { "en": "A real-time analytics platform for a growing fintech.", "fr": "Une plateforme d'analyse en temps réel pour une fintech en croissance." },
+    "summary": {
+      "challenge": { "en": "Monthly releases, manual deploys, and reporting tools that couldn't keep up with the data.", "fr": "Des releases mensuelles, des déploiements manuels et des outils de reporting dépassés." },
+      "solution": { "en": "Streaming React front-end, containerized AWS services, and a hardened CI/CD pipeline.", "fr": "Front-end React en streaming, services AWS conteneurisés et pipeline CI/CD durci." },
+      "impact": { "en": "30× faster releases, 60% fewer incidents, 99.99% uptime.", "fr": "Releases 30× plus rapides, 60% d'incidents en moins, 99,99% de disponibilité." }
+    },
+    "content": {
+      "client": { "en": "Nova Finance", "fr": "Nova Finance" },
+      "industry": { "en": "Fintech", "fr": "Fintech" },
+      "duration": { "en": "6 months", "fr": "6 mois" },
+      "cost": { "en": "$120k – $160k", "fr": "120 k$ – 160 k$" },
+      "services": { "en": [{ "s": "Product engineering" }, { "s": "DevOps & CI/CD" }, { "s": "Cloud architecture" }], "fr": [{ "s": "Ingénierie produit" }, { "s": "DevOps & CI/CD" }, { "s": "Architecture cloud" }] },
+      "overview": { "en": "Nova Finance needed a unified dashboard to surface portfolio performance, risk signals, and transaction activity across multiple data sources — without slowing down their roadmap.", "fr": "Nova Finance avait besoin d'un tableau de bord unifié pour visualiser la performance du portefeuille, les signaux de risque et l'activité transactionnelle — sans ralentir sa feuille de route." },
+      "challenge": { "en": "The legacy reporting tools couldn't keep up with the volume of data and required manual exports. Releases happened once a month, and the team was spending more time fighting infrastructure than shipping features.", "fr": "Les outils de reporting hérités ne suivaient plus le volume de données et exigeaient des exports manuels. Les releases avaient lieu une fois par mois et l'équipe passait plus de temps à gérer l'infrastructure qu'à livrer des fonctionnalités." },
+      "solution": { "en": "We rebuilt the front-end on React with a streaming data layer, containerized services on AWS, and shipped a hardened CI/CD pipeline with automated testing and progressive rollouts.", "fr": "Nous avons reconstruit le front-end en React avec une couche de données en streaming, conteneurisé les services sur AWS et livré un pipeline CI/CD avec tests automatisés et déploiements progressifs." },
+      "results": { "en": ["Releases moved from monthly to daily", "Production incidents dropped by 60%", "Time-to-insight reduced from hours to seconds"], "fr": ["Passage de releases mensuelles à quotidiennes", "Incidents en production réduits de 60%", "Délai d'analyse passé de plusieurs heures à quelques secondes"] },
+      "testimonial": { "quote": { "en": "Zinger Systems transformed the way we ship. Our engineers finally have time to build instead of firefight.", "fr": "Zinger Systems a transformé notre manière de livrer. Nos ingénieurs ont enfin le temps de construire plutôt que d'éteindre des feux." }, "author": "Marc Lefèvre", "role": { "en": "VP Engineering, Nova Finance", "fr": "VP Ingénierie, Nova Finance" } },
+      "metrics": [{ "value": "30×", "label": { "en": "Faster releases", "fr": "Releases plus rapides" } }, { "value": "60%", "label": { "en": "Fewer incidents", "fr": "Moins d'incidents" } }, { "value": "99.99%", "label": { "en": "Uptime", "fr": "Disponibilité" } }]
+    }
+  },
+  {
+    "slug": "meditrack-patient-portal",
+    "title": "MediTrack Patient Portal",
+    "img": null,
+    "imgFile": "portfolio-2.jpg",
+    "category": "Healthcare",
+    "tags": [{ "tag": "Mobile" }, { "tag": "HIPAA" }],
+    "techStack": [{ "tech": "React Native" }, { "tech": "Node.js" }, { "tech": "PostgreSQL" }, { "tech": "AWS" }, { "tech": "FHIR" }],
+    "serviceSlugs": [{ "slug": "custom-software-development" }, { "slug": "cloud-infrastructure" }, { "slug": "software-testing-qa" }],
+    "tagline": { "en": "A HIPAA-compliant mobile portal connecting patients and care teams.", "fr": "Un portail mobile conforme HIPAA reliant patients et équipes soignantes." },
+    "summary": {
+      "challenge": { "en": "Patient data scattered across three legacy systems with no mobile experience.", "fr": "Données patients réparties sur trois systèmes hérités, sans expérience mobile." },
+      "solution": { "en": "Cross-platform mobile app, integration layer, and HIPAA-aligned security baseline.", "fr": "App mobile multi-plateformes, couche d'intégration et base de sécurité conforme HIPAA." },
+      "impact": { "en": "180k patients onboarded, support tickets down 45%, full HIPAA compliance.", "fr": "180k patients embarqués, tickets en baisse 45%, conformité HIPAA complète." }
+    },
+    "content": {
+      "client": { "en": "MediTrack Health", "fr": "MediTrack Health" },
+      "industry": { "en": "Healthcare", "fr": "Santé" },
+      "duration": { "en": "8 months", "fr": "8 mois" },
+      "cost": { "en": "$180k – $220k", "fr": "180 k$ – 220 k$" },
+      "services": { "en": [{ "s": "Mobile development" }, { "s": "Secure cloud" }, { "s": "Compliance engineering" }], "fr": [{ "s": "Développement mobile" }, { "s": "Cloud sécurisé" }, { "s": "Ingénierie de conformité" }] },
+      "overview": { "en": "MediTrack wanted to give patients a single place to view results, message clinicians, and manage appointments — while meeting strict HIPAA requirements.", "fr": "MediTrack souhaitait offrir aux patients un point d'accès unique pour consulter leurs résultats, échanger avec les cliniciens et gérer leurs rendez-vous — tout en respectant les exigences HIPAA." },
+      "challenge": { "en": "Patient data was spread across three legacy systems with inconsistent APIs and no mobile experience. Any new feature required months of compliance review.", "fr": "Les données patient étaient réparties sur trois systèmes hérités aux API incohérentes, sans expérience mobile. Chaque nouvelle fonctionnalité demandait des mois de revue de conformité." },
+      "solution": { "en": "We delivered a cross-platform mobile app, an integration layer that normalized the legacy data, and a security baseline reviewed alongside the client's compliance team from day one.", "fr": "Nous avons livré une application mobile multi-plateforme, une couche d'intégration normalisant les données héritées et une base de sécurité validée avec l'équipe conformité dès le premier jour." },
+      "results": { "en": ["180k patients onboarded in the first quarter", "Support tickets reduced by 45%", "Full HIPAA compliance with audit trail"], "fr": ["180k patients embarqués au premier trimestre", "Tickets support réduits de 45%", "Conformité HIPAA complète avec journal d'audit"] },
+      "testimonial": { "quote": { "en": "The team felt like an extension of ours. They understood healthcare constraints and still moved fast.", "fr": "L'équipe a fonctionné comme une extension de la nôtre. Elle a compris les contraintes du secteur et a su avancer vite." }, "author": "Dr. Aïcha Bensalem", "role": { "en": "Chief Medical Officer, MediTrack", "fr": "Directrice médicale, MediTrack" } },
+      "metrics": [{ "value": "180k", "label": { "en": "Patients onboarded", "fr": "Patients embarqués" } }, { "value": "45%", "label": { "en": "Fewer support tickets", "fr": "Moins de tickets support" } }, { "value": "100%", "label": { "en": "HIPAA coverage", "fr": "Couverture HIPAA" } }]
+    }
+  },
+  {
+    "slug": "loop-commerce-storefront",
+    "title": "Loop Commerce Storefront",
+    "img": null,
+    "imgFile": "portfolio-3.jpg",
+    "category": "E-commerce",
+    "tags": [{ "tag": "Web" }, { "tag": "Next.js" }],
+    "techStack": [{ "tech": "Next.js" }, { "tech": "TypeScript" }, { "tech": "GraphQL" }, { "tech": "Cloudflare" }, { "tech": "Vercel" }],
+    "serviceSlugs": [{ "slug": "custom-software-development" }, { "slug": "cloud-infrastructure" }],
+    "tagline": { "en": "A high-performance storefront rebuilt for global growth.", "fr": "Une boutique haute performance reconstruite pour une croissance mondiale." },
+    "summary": {
+      "challenge": { "en": "Slow monolithic storefront blocking conversion and global expansion.", "fr": "Boutique monolithique lente bloquant conversion et expansion internationale." },
+      "solution": { "en": "Headless Next.js storefront with edge-cached catalog and easy localization.", "fr": "Boutique headless Next.js avec catalogue edge-cached et localisation facilitée." },
+      "impact": { "en": "+28% conversion, page loads under 1.2s, three new regions launched in a quarter.", "fr": "+28% de conversion, chargement <1,2s, trois régions lancées en un trimestre." }
+    },
+    "content": {
+      "client": { "en": "Loop Commerce", "fr": "Loop Commerce" },
+      "industry": { "en": "E-commerce", "fr": "E-commerce" },
+      "duration": { "en": "5 months", "fr": "5 mois" },
+      "cost": { "en": "$95k – $130k", "fr": "95 k$ – 130 k$" },
+      "services": { "en": [{ "s": "Web engineering" }, { "s": "Performance" }, { "s": "Headless commerce" }], "fr": [{ "s": "Ingénierie web" }, { "s": "Performance" }, { "s": "Commerce headless" }] },
+      "overview": { "en": "Loop's monolithic storefront was slowing down conversion and blocking expansion to new regions. They needed a modern, fast, and easy-to-localize stack.", "fr": "La boutique monolithique de Loop ralentissait la conversion et bloquait l'expansion vers de nouvelles régions. Ils avaient besoin d'une stack moderne, rapide et facile à localiser." },
+      "challenge": { "en": "Page loads averaged over 5 seconds on mobile, SEO performance was declining, and rolling out a new locale took the team several weeks.", "fr": "Les pages se chargeaient en plus de 5 secondes sur mobile, le SEO se dégradait et chaque nouvelle langue prenait des semaines à déployer." },
+      "solution": { "en": "We rebuilt the storefront on Next.js with a headless commerce backend, edge-cached the catalog, and introduced a content model that lets the marketing team launch a new locale in days.", "fr": "Nous avons reconstruit la boutique sur Next.js avec un backend commerce headless, mis en cache le catalogue à l'edge et introduit un modèle de contenu permettant de lancer une langue en quelques jours." },
+      "results": { "en": ["Conversion rate increased by 28%", "Average page load under 1.2 seconds", "Three new regions launched in one quarter"], "fr": ["Taux de conversion en hausse de 28%", "Temps de chargement moyen sous 1,2 seconde", "Trois nouvelles régions lancées en un trimestre"] },
+      "testimonial": { "quote": { "en": "Our marketing team finally moves at their own pace. The platform stopped being the bottleneck.", "fr": "Notre équipe marketing avance enfin à son rythme. La plateforme n'est plus le goulot d'étranglement." }, "author": "Sara Ouellet", "role": { "en": "Head of Digital, Loop Commerce", "fr": "Directrice digital, Loop Commerce" } },
+      "metrics": [{ "value": "+28%", "label": { "en": "Conversion uplift", "fr": "Hausse de conversion" } }, { "value": "1.2s", "label": { "en": "Avg page load", "fr": "Chargement moyen" } }, { "value": "3", "label": { "en": "New regions", "fr": "Nouvelles régions" } }]
+    }
+  }
+]
