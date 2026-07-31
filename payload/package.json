@@ -3,13 +3,13 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "payload dev",
-    "start": "payload build && payload start",
+    "dev": "payload serve",
+    "start": "payload start",
     "build": "payload build",
     "seed": "node ./scripts/seed.js"
   },
   "dependencies": {
-    "payload": "^1.0.0"
+    "payload": "^1.15.12"
   },
   "devDependencies": {
     "typescript": "^5.0.0"

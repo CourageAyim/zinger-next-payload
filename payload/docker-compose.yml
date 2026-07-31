@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   mongo:
     image: mongo:6
@@ -12,16 +11,18 @@ services:
     image: node:20
     working_dir: /usr/src/payload
     ports:
-      - '3001:3001'
+      - "3001:3001"
     environment:
-      - MONGO_URL=mongodb://mongo:27017/payload
-      - PAYLOAD_SECRET=${PAYLOAD_SECRET:-change-me}
-      - PORT=3001
+      MONGO_URL: mongodb://mongo:27017/payload
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:-change-me}
+      PORT: 3001
     depends_on:
       - mongo
     volumes:
       - .:/usr/src/payload
-    command: sh -lc "cd /usr/src/payload && npm install --silent && npm run dev"
+      - payload-node-modules:/usr/src/payload/node_modules
+    command: sh -lc "npm install && npm run dev"
 
 volumes:
   mongo-data:
+  payload-node-modules:
