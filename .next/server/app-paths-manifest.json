@@ -1,7 +1,0 @@
-{
-  "/blog/page": "app/blog/page.js",
-  "/blog/[slug]/page": "app/blog/[slug]/page.js",
-  "/contact/page": "app/contact/page.js",
-  "/services/page": "app/services/page.js",
-  "/services/[slug]/page": "app/services/[slug]/page.js"
-}

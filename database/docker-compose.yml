@@ -1,0 +1,30 @@
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: payload
+
+  payload:
+    image: node:20
+    working_dir: /usr/src/backend
+    ports:
+      - "3001:3001"
+    environment:
+      MONGO_URL: mongodb://mongo:27017/payload
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:-change-me}
+      PORT: 3001
+    depends_on:
+      - mongo
+    volumes:
+      - ../backend:/usr/src/backend
+      - payload-node-modules:/usr/src/backend/node_modules
+    command: sh -lc "npm install && npm run dev"
+
+volumes:
+  mongo-data:
+  payload-node-modules:
