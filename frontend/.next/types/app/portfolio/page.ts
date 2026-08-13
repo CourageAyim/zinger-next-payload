@@ -1,8 +1,8 @@
-// File: /home/asong/zingersystems/frontend/app/services/page.tsx
-import * as entry from '../../../../app/services/page.js'
+// File: /home/asong/zingersystems/frontend/app/portfolio/page.tsx
+import * as entry from '../../../../app/portfolio/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
-type TEntry = typeof import('../../../../app/services/page.js')
+type TEntry = typeof import('../../../../app/portfolio/page.js')
 
 type SegmentParams<T extends Object = any> = T extends Record<string, any>
   ? { [K in keyof T]: T[K] extends string ? string | string[] | undefined : never }

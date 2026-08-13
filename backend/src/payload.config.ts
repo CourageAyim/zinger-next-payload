@@ -15,6 +15,10 @@ import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
+import { ContactInfo } from './globals/ContactInfo'
+import { CompanyStats } from './globals/CompanyStats'
+import { Homepage } from './globals/Homepage'
+import { AboutPage } from './globals/AboutPage'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -66,7 +70,12 @@ export default buildConfig({
   }),
   collections: [Pages, Posts, Media, Categories, Users, Services, Projects, Testimonials, TeamMembers],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer],
+  globals: [Header, Footer, ContactInfo, CompanyStats, Homepage, AboutPage],
+  localization: {
+    locales: ['en', 'fr'],
+    defaultLocale: 'en',
+    fallback: true,
+  },
   plugins,
   secret: process.env.PAYLOAD_SECRET,
   sharp,

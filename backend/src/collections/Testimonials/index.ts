@@ -32,6 +32,7 @@ export const Testimonials: CollectionConfig<'testimonials'> = {
     {
       name: 'role',
       type: 'text',
+      localized: true,
     },
     {
       name: 'photo',
@@ -42,6 +43,11 @@ export const Testimonials: CollectionConfig<'testimonials'> = {
       name: 'testimonial',
       type: 'textarea',
       required: true,
+      localized: true,
     },
   ],
+  versions: {
+    drafts: true,
+  },
 }
+

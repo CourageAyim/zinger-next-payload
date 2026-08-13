@@ -95,40 +95,92 @@ function normalizeLocalizedStringList(raw: unknown, itemKey = "s"): { en: string
   };
 }
 
-function normalizeBodyBlocks(raw: unknown): Post["body"] {
-  if (!Array.isArray(raw)) return [];
-  return raw.map((block) => {
-    const record = getRecord(block);
-    if (!record) return { type: "p", en: "", fr: "" };
-    const type = getString(record.type) as Post["body"][number]["type"] | undefined;
-    const en = record.en;
-    const fr = record.fr;
-    const normaliseText = (value: unknown) => {
-      if (typeof value === "string") return value;
-      if (Array.isArray(value)) return value.map((item) => String(item));
-      if (isRecord(value)) {
-        const text = getString(value.text);
-        if (text) return text;
-        const items = value.items;
-        if (Array.isArray(items)) return items.map((item) => String(item));
-      }
-      return "";
-    };
-    return {
-      type: type || "p",
-      en: normaliseText(en),
-      fr: normaliseText(fr),
-    } as Post["body"][number];
-  });
+// ---------------------------------------------------------------------------
+// Lexical richText → PostBodyBlock converter
+// Payload stores all richText as a Lexical JSON tree. We walk that tree and
+// produce the flat PostBodyBlock[] that BlogDetailClient knows how to render.
+// ---------------------------------------------------------------------------
+
+/** Recursively extract plain text from any Lexical node. */
+function extractLexicalText(node: PayloadRecord | undefined): string {
+  if (!node) return "";
+  // Text leaf node
+  if (typeof node.text === "string") return node.text;
+  // Block nodes (paragraph, heading, etc.) contain their text in children
+  if (Array.isArray(node.children)) {
+    return (node.children as unknown[])
+      .map((c) => extractLexicalText(getRecord(c)))
+      .join("");
+  }
+  return "";
+}
+
+/**
+ * Convert the Payload Lexical root object into PostBodyBlock[].
+ * Only maps the types that BlogDetailClient can render:
+ *   heading → h2,  paragraph → p,  list → ul,  quote → quote
+ */
+function lexicalToBodyBlocks(richText: unknown): Post["body"] {
+  const root = getRecord(getRecord(richText)?.root);
+  if (!root || !Array.isArray(root.children)) return [];
+
+  const blocks: Post["body"] = [];
+
+  for (const rawNode of root.children as unknown[]) {
+    const node = getRecord(rawNode);
+    if (!node) continue;
+    const nodeType = getString(node.type);
+
+    if (nodeType === "heading") {
+      const text = extractLexicalText(node);
+      if (text) blocks.push({ type: "h2", en: text, fr: text });
+    } else if (nodeType === "paragraph") {
+      const text = extractLexicalText(node);
+      if (text) blocks.push({ type: "p", en: text, fr: text });
+    } else if (nodeType === "list") {
+      const items = Array.isArray(node.children)
+        ? (node.children as unknown[])
+            .map((li) => extractLexicalText(getRecord(li)))
+            .filter(Boolean)
+        : [];
+      if (items.length) blocks.push({ type: "ul", en: items, fr: items });
+    } else if (nodeType === "quote") {
+      const text = extractLexicalText(node);
+      if (text) blocks.push({ type: "quote", en: text, fr: text });
+    }
+    // block nodes (banner, code, media embed) are skipped
+  }
+
+  return blocks;
 }
 
 function normalizeProject(raw: unknown): Project {
   const record = getRecord(raw);
-  const description = getRecord(record?.description);
+  const summary = getRecord(record?.summary);
+  const content = getRecord(record?.content);
   const image = getFirstImage(record?.projectImages);
   const technologies = Array.isArray(record?.technologies)
     ? record.technologies.map((item) => getString(getRecord(item)?.name) ?? "").filter(Boolean)
     : [];
+  const results = normalizeStringList(content?.results, ["result"]);
+  const metrics = Array.isArray(content?.metrics)
+    ? content.metrics.map((item) => {
+        const m = getRecord(item);
+        return {
+          value: getString(m?.value) ?? "",
+          label: normalizeLocalizedValue(m?.label),
+        };
+      })
+    : [];
+  const services = normalizeStringList(content?.services, ["service"]);
+  const testimonialRecord = getRecord(content?.testimonial);
+  const testimonial = testimonialRecord?.quote
+    ? {
+        quote: normalizeLocalizedValue(testimonialRecord.quote),
+        author: getString(testimonialRecord.author) ?? "",
+        role: normalizeLocalizedValue(testimonialRecord.role),
+      }
+    : undefined;
 
   return {
     slug: getString(record?.slug) ?? "",
@@ -143,22 +195,22 @@ function normalizeProject(raw: unknown): Project {
       fr: getString(record?.title) ?? "",
     },
     summary: {
-      challenge: normalizeLocalizedValue(description?.challenge),
-      solution: normalizeLocalizedValue(description?.solution),
-      impact: normalizeLocalizedValue(description?.impact),
+      challenge: normalizeLocalizedValue(summary?.challenge),
+      solution: normalizeLocalizedValue(summary?.solution),
+      impact: normalizeLocalizedValue(summary?.impact),
     },
     content: {
       client: { en: getString(record?.client) ?? "", fr: getString(record?.client) ?? "" },
-      industry: { en: "", fr: "" },
-      duration: { en: "", fr: "" },
-      cost: { en: "", fr: "" },
-      services: { en: [], fr: [] },
-      overview: normalizeLocalizedValue(description?.overview),
-      challenge: normalizeLocalizedValue(description?.challenge),
-      solution: normalizeLocalizedValue(description?.solution),
-      results: { en: [], fr: [] },
-      testimonial: undefined,
-      metrics: [],
+      industry: normalizeLocalizedValue(content?.industry),
+      duration: normalizeLocalizedValue(content?.duration),
+      cost: normalizeLocalizedValue(content?.cost),
+      services: { en: services, fr: services },
+      overview: normalizeLocalizedValue(content?.overview),
+      challenge: normalizeLocalizedValue(content?.challenge),
+      solution: normalizeLocalizedValue(content?.solution),
+      results: { en: results, fr: results },
+      testimonial,
+      metrics,
     },
   };
 }
@@ -192,24 +244,46 @@ function normalizeService(raw: unknown): Service {
 
 function normalizePost(raw: unknown): Post {
   const record = getRecord(raw);
-  const image = getFirstImage(record?.featuredImage);
+
+  // Posts collection stores the image in "heroImage", not "featuredImage"
+  const image = getFirstImage(record?.heroImage);
+
+  // SEO description is nested under meta.description in the Posts collection
+  const meta = getRecord(record?.meta);
+  const excerpt = getString(meta?.description) ?? "";
+
+  // Category comes from the first related Categories document
+  const firstCategory = Array.isArray(record?.categories)
+    ? getRecord((record.categories as unknown[])[0])
+    : undefined;
+  const category =
+    (getString(firstCategory?.title) as Post["category"]) ?? "Development";
+
+  // publishedAt (not publishDate) holds the ISO date string
+  const rawDate = getString(record?.publishedAt);
+  const date = rawDate
+    ? new Date(rawDate).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "";
+
   return {
     slug: getString(record?.slug) ?? "",
     img: image ?? "",
     type: "article",
-    category: "Development",
+    category,
     title: {
       en: getString(record?.title) ?? "",
       fr: getString(record?.title) ?? "",
     },
-    excerpt: {
-      en: getString(record?.shortDescription) ?? "",
-      fr: getString(record?.shortDescription) ?? "",
-    },
-    date: getString(record?.publishDate) ?? "",
+    excerpt: { en: excerpt, fr: excerpt },
+    date,
     readMin: 5,
-    featured: undefined,
-    body: [],
+    featured: Boolean(record?.featured),
+    // Walk the Lexical JSON tree → PostBodyBlock[]
+    body: lexicalToBodyBlocks(record?.content),
   };
 }
 

@@ -116,16 +116,24 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'fr') | ('en' | 'fr')[];
   globals: {
     header: Header;
     footer: Footer;
+    'contact-info': ContactInfo;
+    'company-stats': CompanyStat;
+    homepage: Homepage;
+    'about-page': AboutPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'contact-info': ContactInfoSelect<false> | ContactInfoSelect<true>;
+    'company-stats': CompanyStatsSelect<false> | CompanyStatsSelect<true>;
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
   };
-  locale: null;
+  locale: 'en' | 'fr';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -809,8 +817,45 @@ export interface Service {
    */
   icon?: string | null;
   featuredImage?: (string | null) | Media;
+  benefits?:
+    | {
+        benefit: string;
+        id?: string | null;
+      }[]
+    | null;
+  content?: {
+    tagline?: string | null;
+    overview?: string | null;
+    whatYouGet?:
+      | {
+          item: string;
+          id?: string | null;
+        }[]
+      | null;
+    process?:
+      | {
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    techStack?:
+      | {
+          name: string;
+          id?: string | null;
+        }[]
+      | null;
+    faqs?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -836,6 +881,7 @@ export interface Project {
     };
     [k: string]: unknown;
   };
+  category: 'Fintech' | 'Healthcare' | 'E-commerce' | 'SaaS';
   technologies?:
     | {
         name: string;
@@ -845,8 +891,47 @@ export interface Project {
   projectImages?: (string | Media)[] | null;
   websiteURL?: string | null;
   featured?: boolean | null;
+  tagline?: string | null;
+  summary: {
+    challenge: string;
+    solution: string;
+    impact: string;
+  };
+  content?: {
+    industry?: string | null;
+    duration?: string | null;
+    cost?: string | null;
+    services?:
+      | {
+          service: string;
+          id?: string | null;
+        }[]
+      | null;
+    overview?: string | null;
+    challenge?: string | null;
+    solution?: string | null;
+    results?:
+      | {
+          result: string;
+          id?: string | null;
+        }[]
+      | null;
+    testimonial?: {
+      quote?: string | null;
+      author?: string | null;
+      role?: string | null;
+    };
+    metrics?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -861,6 +946,7 @@ export interface Testimonial {
   testimonial: string;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -895,6 +981,7 @@ export interface TeamMember {
     | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1498,8 +1585,47 @@ export interface ServicesSelect<T extends boolean = true> {
   fullDescription?: T;
   icon?: T;
   featuredImage?: T;
+  benefits?:
+    | T
+    | {
+        benefit?: T;
+        id?: T;
+      };
+  content?:
+    | T
+    | {
+        tagline?: T;
+        overview?: T;
+        whatYouGet?:
+          | T
+          | {
+              item?: T;
+              id?: T;
+            };
+        process?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        techStack?:
+          | T
+          | {
+              name?: T;
+              id?: T;
+            };
+        faqs?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1510,6 +1636,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   slug?: T;
   client?: T;
   description?: T;
+  category?: T;
   technologies?:
     | T
     | {
@@ -1519,8 +1646,53 @@ export interface ProjectsSelect<T extends boolean = true> {
   projectImages?: T;
   websiteURL?: T;
   featured?: T;
+  tagline?: T;
+  summary?:
+    | T
+    | {
+        challenge?: T;
+        solution?: T;
+        impact?: T;
+      };
+  content?:
+    | T
+    | {
+        industry?: T;
+        duration?: T;
+        cost?: T;
+        services?:
+          | T
+          | {
+              service?: T;
+              id?: T;
+            };
+        overview?: T;
+        challenge?: T;
+        solution?: T;
+        results?:
+          | T
+          | {
+              result?: T;
+              id?: T;
+            };
+        testimonial?:
+          | T
+          | {
+              quote?: T;
+              author?: T;
+              role?: T;
+            };
+        metrics?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1534,6 +1706,7 @@ export interface TestimonialsSelect<T extends boolean = true> {
   testimonial?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1553,6 +1726,7 @@ export interface TeamMembersSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1889,6 +2063,133 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-info".
+ */
+export interface ContactInfo {
+  id: string;
+  email: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  whatsappDisplay: string;
+  whatsappNumber: string;
+  whatsappMessage: string;
+  location: string;
+  responseHours: string;
+  socialLinks?:
+    | {
+        platform: 'linkedin' | 'twitter' | 'github';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "company-stats".
+ */
+export interface CompanyStat {
+  id: string;
+  stats: {
+    /**
+     * Lucide icon name (e.g., Briefcase, CalendarClock, Globe2)
+     */
+    icon: string;
+    value: number;
+    suffix?: string | null;
+    label: string;
+    id?: string | null;
+  }[];
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: string;
+  hero: {
+    badge: string;
+    title1: string;
+    title2: string;
+    description: string;
+    slider: {
+      image: string | Media;
+      caption: string;
+      id?: string | null;
+    }[];
+  };
+  whyChooseUs: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    reasons: {
+      /**
+       * Lucide icon name (e.g. Rocket, Shield, Users, CheckCircle2)
+       */
+      icon: string;
+      title: string;
+      description: string;
+      id?: string | null;
+    }[];
+  };
+  trustStrip: {
+    title: string;
+    description: string;
+    logos?:
+      | {
+          name: string;
+          logoImage?: (string | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: string;
+  hero: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  story: {
+    eyebrow: string;
+    title: string;
+    paragraphs: {
+      paragraph: string;
+      id?: string | null;
+    }[];
+  };
+  pillars: {
+    /**
+     * Lucide icon name (e.g. Target, Eye, Heart)
+     */
+    icon: string;
+    title: string;
+    description: string;
+    id?: string | null;
+  }[];
+  achievements: {
+    /**
+     * Lucide icon name (e.g. Award, ShieldCheck, Sparkles, Users)
+     */
+    icon: string;
+    label: string;
+    id?: string | null;
+  }[];
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1927,6 +2228,143 @@ export interface FooterSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-info_select".
+ */
+export interface ContactInfoSelect<T extends boolean = true> {
+  email?: T;
+  phoneDisplay?: T;
+  phoneHref?: T;
+  whatsappDisplay?: T;
+  whatsappNumber?: T;
+  whatsappMessage?: T;
+  location?: T;
+  responseHours?: T;
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "company-stats_select".
+ */
+export interface CompanyStatsSelect<T extends boolean = true> {
+  stats?:
+    | T
+    | {
+        icon?: T;
+        value?: T;
+        suffix?: T;
+        label?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        badge?: T;
+        title1?: T;
+        title2?: T;
+        description?: T;
+        slider?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              id?: T;
+            };
+      };
+  whyChooseUs?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+        reasons?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  trustStrip?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        logos?:
+          | T
+          | {
+              name?: T;
+              logoImage?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  story?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              paragraph?: T;
+              id?: T;
+            };
+      };
+  pillars?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  achievements?:
+    | T
+    | {
+        icon?: T;
+        label?: T;
         id?: T;
       };
   updatedAt?: T;

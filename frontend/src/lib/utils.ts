@@ -8,10 +8,24 @@ export function cn(...inputs: ClassValue[]) {
 
 export function imageUrl(src: string | StaticImageData | { src?: string } | Record<string, unknown> | undefined) {
   if (!src) return "";
-  if (typeof src === "string") return src;
-  if (typeof src === "object" && src !== null) {
-    if ("src" in src && typeof src.src === "string") return src.src;
-    if ("url" in src && typeof src.url === "string") return src.url;
+  let url = "";
+  if (typeof src === "string") {
+    url = src;
+  } else if (typeof src === "object" && src !== null) {
+    if ("url" in src && typeof src.url === "string") {
+      url = src.url;
+    } else if ("src" in src && typeof src.src === "string") {
+      url = src.src;
+    }
   }
-  return "";
+
+  if (url.startsWith("/")) {
+    if (url.startsWith("/api/media/") || url.startsWith("/media/")) {
+      const payloadUrl = process.env.NEXT_PUBLIC_PAYLOAD_URL || "http://localhost:3001";
+      return `${payloadUrl}${url}`;
+    }
+  }
+
+  return url;
 }
+

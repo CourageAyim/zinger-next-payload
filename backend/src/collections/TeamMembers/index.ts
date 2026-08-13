@@ -57,4 +57,7 @@ export const TeamMembers: CollectionConfig<'team-members'> = {
       ],
     },
   ],
+  versions: {
+    drafts: true,
+  },
 }
